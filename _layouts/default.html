@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title %}{{ page.title | escape }} · {% endif %}NullaDev 开发组</title>
+  <meta name="description" content="{{ page.description | default: site.description | escape }}">
+  <meta name="theme-color" content="#14151b">
+  <meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+  <meta property="og:description" content="{{ page.description | default: site.description | escape }}">
+  <meta property="og:image" content="{{ '/res/web/cg.jpg' | absolute_url }}">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="{{ '/res/logo.jpg' | relative_url }}" type="image/jpeg">
+  <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
+  {% if page.home %}<link rel="preload" as="image" href="{{ '/res/web/cg.jpg' | relative_url }}">{% endif %}
+  <script src="{{ '/assets/site.js' | relative_url }}" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="site-header">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="NullaDev 首页"><span class="brand-mark">N<span>·</span></span><span>Nulla<span class="brand-light">Dev</span><small>独立开发 · 自由探索</small></span></a>
+    <nav aria-label="主导航"><a href="{{ '/' | relative_url }}" {% if page.home %}aria-current="page"{% endif %}>首页</a><a href="{{ '/products/' | relative_url }}" {% if page.section == 'projects' %}aria-current="page"{% endif %}>作品</a><a href="{{ '/about/' | relative_url }}" {% if page.section == 'about' %}aria-current="page"{% endif %}>关于我们</a><a href="{{ '/about/contact.html' | relative_url }}" {% if page.section == 'contact' %}aria-current="page"{% endif %}>联系 <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main id="main" {% unless page.home or page.catalog %}class="document-wrap"{% endunless %}>{% if page.layout == 'project' or page.home or page.catalog %}{{ content }}{% else %}<article class="prose">{{ content }}</article>{% endif %}</main>
+  <footer class="site-footer"><div><a class="footer-brand" href="{{ '/' | relative_url }}">NullaDev<span> / </span></a><p>把有趣的想法，慢慢做成可以触碰的世界。</p></div><div class="footer-links"><a href="https://github.com/NullaDev">GitHub ↗</a><a href="https://space.bilibili.com/1898850">哔哩哔哩 ↗</a><a href="{{ '/archive/' | relative_url }}">杂项与归档</a><a href="{{ '/about/contact.html' | relative_url }}">联系我们</a></div><div class="footer-bottom"><span>© {{ 'now' | date: '%Y' }} NullaDev 开发组</span><span>始于 2014 · 仍在创造</span><a href="#main">回到顶部 ↑</a></div></footer>
+</body>
+</html>

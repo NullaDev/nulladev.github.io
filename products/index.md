@@ -1,61 +1,8 @@
-# 作品
-由于本开发组写了一半就弃坑的项目实在太多，因此本页面仅展示部分完成度比较高的项目。
-
-## 独立游戏项目
-
-### SBSTG
-一个基于Egret引擎开发的STG（弹幕射击游戏）。（~~然而自机并不能射击😭~~）<br>
-[点我跳转到项目页](/sbstg.md)<br>
-
-### 罪之瞳（制作中）
-一个基于BKEngine的黑暗向Visual novel（视觉小说）<br>
-因为还在制作中所以没有项目页。<br>
-
-### Lazuli Example（已弃坑）
-一个基于Rust的Visual novel（视觉小说）引擎。<br>
-因为组员**内鬼**迟迟写不出来，导致上边那个项目最终使用了别的引擎。<br>
-[源码点我](https://github.com/NullaDev/lazuli-example)<br>
-
-### CardFighter
-一个基于Unity2D的1D回合制卡牌格斗游戏。<br>
-目前状态：基本完成<br>
-[源码点我](https://github.com/NullaDev/CardFighter)<br>
-<br>
-
-## Minecraft mods
-
-### ExtraAcademy
-一个基于AcademyCraft的附属mod<br>
-[点我跳转到项目页](/exac.md)<br>
-
-### VanillaMagic
-一个将原版机械转化为魔法的mod<br>
-[点我跳转到项目页](/vm.md)<br>
-
-### KeyCraft-Rewrite（已弃坑）
-早年间的黑历史作品，极其瞎眼。<br>
-因组员**马桶盖子**弃坑而未完全完成（详见[本组大事记](../about/index.md)）。<br>
-是更早的黑历史作品KeyCraft的重置版，故取名Rewrite，你猜我组有多少键厨。<br>
-（此处应有图片）<br>
-[源码点我](https://github.com/NullaDev/KeyCraft-Rewrite)<br>
-<br>
-
-## 组长私货及一些开源项目
-
-### 自动保存小助手
-一个在后台自动按Ctrl+S的小工具<br>
-（此处应有图片）<br>
-[点我跳转到项目页](/autosavebot.md)<br>
-
-### Nulla加密货币计划（未完成）
-根据OHIE改的多链区块链。<br>
-因为P2P部分还没写所以只能在本地挖币。<br>
-（此处应有图片）<br>
-[源码点我](https://github.com/Kanbe-Kotori/MCB)<br>
-
-### 组长个人博客
-出乎意料地更新得还挺频繁的。<br>
-[点我跳转](https://kotoriworkshop.cn)<br>
-
-## 导航
-[首页](../index.md)	[作品](../products/index.md)	[关于](../about/index.md)	[联系我们](../about/contact.md)
+---
+title: 作品
+section: projects
+catalog: true
+description: 探索 NullaDev 的独立游戏与 Minecraft 模组，查看试玩入口、开发状态与开源代码。
+---
+<header class="catalog-head"><div class="eyebrow">OUR WORK / 持续探索中</div><h1>从想法，到作品<span style="color:var(--accent)">。</span></h1><p>这里有可以试玩的游戏、不断演进的模组，也有正在重写的世界。选择一个感兴趣的项目，看看我们走到了哪一步。</p></header>
+<section class="section catalog-section" aria-label="项目目录"><div class="filter-bar"><div class="filters" data-project-filters hidden><button type="button" data-filter="all" aria-pressed="true">全部作品</button><button type="button" data-filter="game" aria-pressed="false">独立游戏</button><button type="button" data-filter="mod" aria-pressed="false">Minecraft 模组</button></div><span class="muted" data-result-count aria-live="polite">{{ site.data.projects | size }} 个项目</span></div><div class="project-grid">{% for project in site.data.projects %}{% include project-card.html %}{% endfor %}</div><p class="section-note">页面图形为项目视觉设计，并非游戏实机画面。各项目的可用版本与开发状态请见详情。</p><div class="archive-link"><span>未来计划：<a href="{{ '/products/eye-of-sin.html' | relative_url }}">罪之瞳 ↗</a>　/　<a href="{{ '/products/precision-collapse.html' | relative_url }}">The Precision Collapse ↗</a></span><a href="{{ '/archive/' | relative_url }}">寻找早期作品与小工具？前往杂项与归档 →</a></div></section>

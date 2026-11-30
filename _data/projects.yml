@@ -1,0 +1,60 @@
+- id: nullwake
+  title: NULLWAKE
+  category: game
+  type: 放置经营 / 解译谜题
+  status: 早期试玩
+  status_class: playable
+  description: 从一台深空终端出发，解译未知协议、调度算力，在自动化与回溯中逐步探索零界。
+  url: /products/nullwake.html
+  visual: signal
+  number: '01'
+- id: modularmagic
+  title: 模块化魔法
+  category: mod
+  type: Minecraft 1.21 / 魔法模组
+  status: Alpha · 开发中
+  status_class: development
+  description: 从 VanillaMagic 到机巧核心，再到模块化魔法。我们关于机械与魔法的探索，正在新版本中继续。
+  url: /products/modularmagic.html
+  visual: magic
+  number: '02'
+- id: eota
+  title: Embers of the Arcane
+  category: game
+  type: 策略卡牌 / 规则重构
+  status: 重置开发中
+  status_class: development
+  description: 魔法褪去之后，余烬仍在。一个独立于 CardFighter 的卡牌对战项目，正从规则内核重新出发。
+  url: /products/eota.html
+  visual: ember
+  number: '03'
+- id: technical-cores
+  title: 机巧核心
+  category: mod
+  type: Minecraft 1.19–1.20 / 魔法模组
+  status: 已发布 · 后续见模块化魔法
+  status_class: released
+  description: 把庞大的生电机器收进核心，让机械以魔法的形式运转。VanillaMagic 的重构后续。
+  url: /products/technical-cores.html
+  visual: core
+  number: '04'
+- id: cardfighter
+  title: CardFighter
+  category: game
+  type: Unity2D / 回合制卡牌格斗
+  status: 已发布 · 停止维护
+  status_class: archived
+  description: 在一维战线上，以卡牌决定移动与攻防。以平行世界的春秋战国为舞台，体验诸子百家的交锋。
+  url: /products/cardfighter.html
+  visual: fighter
+  number: '05'
+- id: sbstg
+  title: SBSTG
+  category: game
+  type: Egret / 竖屏弹幕躲避
+  status: 已发布 · 可试玩
+  status_class: playable
+  description: 我们独立游戏探索的起点。一款带有水墨风界面的竖屏弹幕游戏，在密集弹幕中寻找生路。
+  url: /products/sbstg.html
+  visual: sbstg
+  number: '06'

@@ -1,16 +1,29 @@
-# 联系我们
+---
+title: 联系与加入
+section: contact
+---
+<div class="eyebrow">GET IN TOUCH / 让想法相遇</div>
 
-## 联系方式
-如您想要反馈本开发组作品中的bug，请发邮件至bug-report@nulladev.cn。<br>
-如您希望与本开发组进行合作（~~真的有吗~~），请发邮件至admin@nulladev.cn。<br>
-[我们的Github地址](https://github.com/NullaDev)
+# 有想法？来聊聊。
+
+想反馈问题、讨论作品，或是加入开发，都可以从这里找到我们。
+
+## 关注项目
+
+- [GitHub / NullaDev](https://github.com/NullaDev)：源码、项目说明与 Issues。
+- [哔哩哔哩 / 开发组账号](https://space.bilibili.com/1898850)：视频与动态入口，不定期更新。
+
+## 反馈与合作
+
+反馈游戏或模组问题时，建议优先使用对应仓库的 Issues，并附上版本、运行环境、复现步骤与截图，方便定位。
+
+- 问题反馈：[bug-report@nulladev.cn](mailto:bug-report@nulladev.cn)
+- 合作交流：[admin@nulladev.cn](mailto:admin@nulladev.cn)
 
 ## 加入我们
-Nulladev开发组是一个非盈利性的开发交流组织，有时也会（非强制性）邀请组员一起共同开发感兴趣的项目。<br>
-如果您对本开发组有一定兴趣，并且想要加入我们，请联系QQ群：159628975。
-+ 如您在策划、编程、美术、音乐等方面有一定造诣，在加群时请注明自己的特长。
-+ 如您没有任何特长，请在加群时注明划水，我们也会视情况添加。
-+ 该QQ群的日常内容包括商业互吹、黑屁和聊游戏，干货内容很少（开发项目时用专门的小群），望知悉。
 
-## 导航
-[首页](../index.md)	[作品](../products/index.md)	[关于](../about/index.md)	[联系我们](../about/contact.md)
+QQ 交流群：**159628975**
+
+NullaDev 是非盈利性的开发交流组织，项目参与以自愿协作为主。申请加群时，可以简要介绍自己感兴趣的项目、擅长的方向，以及想参与的事情。
+
+程序、策划、美术、音乐，或是对作品的具体建议，都欢迎。群内也有日常交流，具体项目会按需要另行组织讨论。

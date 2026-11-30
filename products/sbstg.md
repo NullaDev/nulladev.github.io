@@ -1,39 +1,37 @@
-[←返回](../products/index.md)
-# SBSTG
+---
+layout: project
+title: SBSTG
+section: projects
+category: 独立游戏
+status: 已发布 · 可试玩
+status_class: playable
+platform: Egret / 浏览器与 Android
+description: NullaDev 独立游戏探索的起点。一款水墨风界面的竖屏弹幕躲避游戏，在弹幕的间隙中寻找生路。
+links:
+  - label: H5 在线试玩
+    url: /game/sbstg/
+  - label: 安卓 APK 下载
+    url: /products/res/sbstg-release-2.2.0.apk
+  - label: GitHub 源码
+    url: https://github.com/NullaDev/SBSTG
+---
+## 我们的第一款独立游戏
 
-## 作品介绍
-+ 这是一个基于Egret引擎开发的水墨风竖屏STG（俗称打飞机）游戏。
-	+ 由于本项目用的是现有的引擎，所以可以很方便地转换到各种平台，不过还是安卓用的比较多就是了。
-	+ 因为自机弹幕会使屏幕过于杂乱（其实是懒得写），因此本游戏中自机不能射击只能躲避。
-	+ 即使如此，本游戏的玩法还是比较接近东方project系列，难度应该也比较接近。
-	+ “水墨风”这个形容词好像也不是太准确，无非是使用了一些水墨风的ui，其中还夹杂着迷之表情包。
-+ 本游戏的完成度较低，而且关卡之间的难易度差距较大，目前还在完善当中。
-+ 不过这个项目的可扩展性还行，完全可以当做一个移动端的弹幕设计器来用（虽然不会有人用就是了）。
+SBSTG 是 NullaDev 独立游戏开发的起点，基于 Egret 引擎制作，于 2019 年发布。虽然画面与制作较为朴素，但已经具备完整的游玩体验，也是我们仍然愿意展示的早期作品。
 
-## 开发人员列表
-+ 策划
-	+ 叶子切
-+ 程序
-	+ 叶子切
-+ 美术
-	+ nyx
-+ 关卡设计
-	+ 叶子切
-	+ 花花
-	+ nyx
-	+ 碳酸二甲酯
+## 在弹幕中寻找生路
 
-## 相关链接
-[（安卓）发布地址](https://www.taptap.com/app/176782)<br>
-[（github）源码](https://github.com/NullaDev/SBSTG)<br>
-[（安卓apk）下载](res/sbstg-release-2.2.0.apk)<br>
-[（H5）在线游戏](../game/sbstg/index.html)<br>
+玩家控制自机在竖屏战场中躲避弹幕。自机本身不能射击，观察弹幕轨迹、寻找间隙与调整走位就是核心玩法。游戏采用带有水墨风元素的界面，不同关卡有各自的弹幕设计与难度。
 
-## 你知道吗？
-+ 这个游戏是**叶子切**第一次接触egret引擎时写出来的。
-	+ 游戏最初的名字叫《迷之画风的弹幕射击游戏test》，画风也惨不忍睹。
-	+ 后来被**nyx**强行改成了水墨风，显得更迷了。
-+ 这个游戏的底层是**叶子切**写的，中间重构了无数遍，然鹅到现在还是很卡...
+## 体验与源码
 
-## 导航
-[首页](../index.md)	[作品](../products/index.md)	[关于](../about/index.md)	[联系我们](../about/contact.md)
+- [H5 在线游戏](/game/sbstg/)
+- [安卓 APK 下载](/products/res/sbstg-release-2.2.0.apk)
+- [GitHub 源码](https://github.com/NullaDev/SBSTG)
+- [TapTap 历史发布页](https://www.taptap.com/app/176782)
+
+## 项目参与者
+
+- 策划、程序：叶子切
+- 美术：nyx
+- 关卡设计：叶子切、花花、nyx、碳酸二甲酯

@@ -1,27 +1,22 @@
-[←返回](../products/index.md)
+---
+title: VanillaMagic（历史版本）
+---
+[← 返回杂项与归档](/archive/)
+
 # VanillaMagic
 
-## 作品介绍
-+ 这是一个名叫VanillaMagic的魔法侧mod。
-	+ 虽然怎么看都一股科技味儿。
-	+ 由于lcy0x1的建议，本mod选择了1.18这样一个根本没人玩的版本。
+**历史版本 / Minecraft 1.18**
 
-## 开发人员列表
-+ 策划
-	+ 叶子切
-+ 程序
-	+ 叶子切
-	+ lcy0x1
-+ 美术
-	+ gensgy
-+ 测试
-	+ 本项目未经过测试（
+VanillaMagic 是一个将原版机械转化为魔法的 Minecraft 模组，也是开发组后续魔法模组路线的起点。
 
-## 相关链接
-[源码](https://github.com/NullaDev/VanillaMagic)<br>
+## 后续项目
 
-## 你知道吗？
-+ 该项目现已加入Lightland大家庭（~~意思就是我已经跑路了~~）
+这个项目后来重构为 Minecraft 1.19–1.20 的 [机巧核心](/products/technical-cores.html)。目前的后续开发方向是 Minecraft 1.21 的 [模块化魔法](/products/modularmagic.html)，仍处于 Alpha 阶段。
 
-## 导航
-[首页](../index.md)	[作品](../products/index.md)	[关于](../about/index.md)	[联系我们](../about/contact.md)
+[查看 VanillaMagic 源码](https://github.com/NullaDev/VanillaMagic)
+
+## 原项目参与者
+
+- 策划：叶子切
+- 程序：叶子切、lcy0x1
+- 美术：gensgy

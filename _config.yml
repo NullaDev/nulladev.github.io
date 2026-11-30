@@ -1,5 +1,18 @@
-theme: jekyll-theme-minimal
 title: NullaDev
-description: NullaDev开发组
-logo: res/logo.jpg
-show_downloads: false
+description: 独立游戏、Minecraft 模组与尚未成形的奇思妙想。NullaDev 开发组官方网站。
+url: https://www.nulladev.cn
+lang: zh-CN
+markdown: kramdown
+defaults:
+  - scope:
+      path: ""
+    values:
+      layout: default
+exclude:
+  - .local-preview
+  - README.md
+  - scripts
+  - res/cg.png
+  - res/mascot.png
+  - res/web/cg-preview.jpg
+  - res/web/mascot-preview.jpg

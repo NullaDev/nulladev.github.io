@@ -1,10 +1,14 @@
-# 首页
-
-## 随便写点什么
-+ 这里是请不起美工的Nulladev开发组官网。
-+ 由于开发组里没人会前端也没人搞ui（~~好惨~~），因此不得不使用轻量级的md建站，所以长得比较寒碜。
-+ 如果看不到网站中的图片，这是因为我懒得备案网站所以用github建站，而github的raw被封了，因此上个梯子即可解决。
-+ 如想要了解更多关于本开发组的信息，请自行从下方导航栏中寻找。
-
-## 导航
-[首页](/index.md)	[作品](products/index.md)	[关于](about/index.md)	[联系我们](about/contact.md)
+---
+title: 首页
+home: true
+---
+<section class="hero" aria-labelledby="hero-title">
+  <img class="hero-image" src="{{ '/res/web/cg.jpg' | relative_url }}" width="2400" height="821" alt="NullaDev 看板娘站在海边的栏杆旁，身后是城市与远山" fetchpriority="high">
+  <div class="hero-shade"></div>
+  <div class="hero-copy"><div class="eyebrow"><span class="live-dot"></span> NULLADEV / INDEPENDENT COLLECTIVE</div><h1 id="hero-title">让奇思妙想，<br>有一个<span>可以抵达的世界。</span></h1><p>我们是 NullaDev，一个因兴趣而聚的独立开发组。<br>做游戏，写模组，也探索那些还没有答案的想法。</p><div class="hero-actions"><a class="button primary" href="#selected">探索我们的作品 <span>↘</span></a><a class="hero-secondary" href="{{ '/about/' | relative_url }}">认识 NullaDev <span>→</span></a></div></div>
+  <div class="hero-foot"><span>GAMES, MODS & POSSIBILITIES.</span><span>往下探索 <span aria-hidden="true">↓</span></span></div>
+</section>
+<div class="intro-strip"><span class="eyebrow">小小的开发组，无限的可能性。</span><div><span>独立游戏</span><i>+</i><span>Minecraft 模组</span><i>+</i><span>开源探索</span></div></div>
+<section class="section" id="selected" aria-labelledby="selected-title"><div class="section-heading"><div><div class="eyebrow">01 / SELECTED PROJECTS</div><h2 id="selected-title">最近，我们在做这些<span>。</span></h2></div><a class="text-link" href="{{ '/products/' | relative_url }}">全部作品 <span>↗</span></a></div><div class="project-grid">{% for project in site.data.projects limit:3 %}{% include project-card.html %}{% endfor %}</div><p class="section-note">想先玩一会儿？<a href="{{ '/products/nullwake.html' | relative_url }}">NULLWAKE 已开放早期网页版试玩 →</a><span>页面图形为项目视觉设计，并非游戏实机画面。</span></p></section>
+<section class="horizon section" aria-labelledby="horizon-title"><div class="section-heading"><div><div class="eyebrow">02 / ON THE HORIZON</div><h2 id="horizon-title">还有一些想法，正在酝酿。</h2></div><span class="muted">开发手记 / 未完待续</span></div><div class="horizon-grid"><a class="upcoming" href="{{ '/products/eye-of-sin.html' | relative_url }}"><span class="upcoming-no">A /</span><div><span class="status development">前期开发 · 暂无原型</span><h3>罪之瞳 <span>↗</span></h3><p>一个黑暗向视觉小说计划。故事还在书写，世界也还在成形。</p></div></a><a class="upcoming" href="{{ '/products/precision-collapse.html' | relative_url }}"><span class="upcoming-no">B /</span><div><span class="status development">前期开发 · 暂无原型</span><h3>The Precision Collapse <span>↗</span></h3><p>尚在开发早期的新计划。先留下一个名字，更多内容留待未来揭晓。</p></div></a></div><p class="section-note">这些项目尚未提供可玩版本，也没有确定的发布日期。期待可以有，进展会如实记录。</p></section>
+<section class="about-banner section" aria-labelledby="about-title"><div class="about-banner-copy"><div class="eyebrow">03 / HELLO, WE ARE NULLADEV</div><h2 id="about-title">因兴趣相聚。<br>为有趣而创造。</h2><p>从 2014 年的 Minecraft 模组出发，我们把好奇心延伸到独立游戏、视觉小说和更多实验里。规模不大，想做的事情不少。</p><p>如果一个想法也让你心动，欢迎来聊聊。</p><div class="hero-actions"><a class="button primary" href="{{ '/about/contact.html' | relative_url }}">和我们一起创造 ↗</a><a class="text-link" href="https://space.bilibili.com/1898850">去 B 站看看 ↗</a></div></div><div class="mascot-stage"><span class="mascot-orbit"></span><img src="{{ '/res/web/mascot.png' | relative_url }}" width="680" height="1371" alt="NullaDev 看板娘：白发、红色蝴蝶结，身着带有青色机械装置的服装" loading="lazy"><span class="mascot-label">NULLADEV / ORIGINAL CHARACTER</span></div></section>
