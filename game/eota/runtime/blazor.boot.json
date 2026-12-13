@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "Eota.Client.Web",
   "resources": {
-    "hash": "sha256-rsukKyfyMVFiCR2jxsXZgJC9tQbHZR8qOALi6veK8Ek=",
+    "hash": "sha256-6hhVestjlJuzdymUwe8rM20M5USQ3b1ztOIbk5a7h0k=",
     "jsModuleNative": {
       "dotnet.native.8.0.27.cqaaswdr8b.js": "sha256-sn/g61GjVPhViOYQDkq1OMlk0eyS9r2Hi0qgU2o0HIU="
     },
@@ -17,7 +17,7 @@
       "Eota.Client.Desktop.wasm": "sha256-joBGC7Mp/wKVeWzn1LAgzFi2xh14yXeF5T6zjBsfm5g=",
       "Eota.Client.Transport.InProcess.wasm": "sha256-PMT+Nna06MfIoVWxdI/BsUNO4U5amLZxaFxcETLi8ko=",
       "Eota.Client.Transport.WebSocket.wasm": "sha256-BhwSgFNagBEuPEImAuc8gs+Q1lISyLJLu5qlkm/VnCs=",
-      "Eota.Client.Web.wasm": "sha256-FkjN7kO71mh9m4zTKJhy4ZmDGwPBy2d9UoOxf2vmf/c=",
+      "Eota.Client.Web.wasm": "sha256-MwGRwXYM61wFFEonOHGOVR1x+2Q0WDz+OcUb06n7HSE=",
       "Eota.Content.Compiler.wasm": "sha256-6xx90yhSwbXZIbW/QDC2yv94Cv4REvDF2csNtOQlFXQ=",
       "Eota.Kernel.wasm": "sha256-JlE5wpiHqx0WQcREn0Xi3IHG5EVPe7f8JVv3t4Pofgo=",
       "Eota.Server.Application.wasm": "sha256-DyYf5Y5sogBrS5sVmXgkpGWvGlE1WNaRvrwKyRNhNEQ=",

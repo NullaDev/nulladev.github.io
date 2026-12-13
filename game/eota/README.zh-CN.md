@@ -22,7 +22,11 @@ Web 版与 Godot 版共用 C# 规则内核。浏览器通过 WebAssembly 运行�
 
 ## 静态部署
 
-把静态 ZIP 内的文件放在站点发布目录的顶层，保留 `.nojekyll`、`_framework/` 和 `art/`。所有资源都使用相对路径，支持仓库子目录。`Preview.cmd` 仅供本地预览，部署时可以省略。静态主机需以 `application/wasm` 返回 `.wasm`，并正确提供 ES 模块。建议开启 HTTP 压缩。
+解压静态版 ZIP，把里面的文件和目录一起放到游戏所在的网页目录。例如，游戏地址为 `https://example.org/game/eota/`，则 `index.html`、`main.js`、`runtime/` 和 `art/` 应同在 `game/eota/` 下。`Preview.cmd` 只负责本地预览，部署时可以省略。
+
+使用 GitHub Pages 发布到已有站点的子目录时，不用修改主站的 Jekyll 配置。新版静态包把运行文件放在 `runtime/`，避免 Jekyll 跳过以下划线开头的目录。只有打算让整个站点跳过 Jekyll 时，才需要在发布源根目录放置 `.nojekyll`。
+
+如果一直停在加载页，先在浏览器中打开游戏目录下的 `runtime/dotnet.js` 和 `runtime/blazor.boot.json`。两个地址都应返回对应文件。若返回 404 或网站首页，请检查是否漏传目录或多套了一层文件夹。更新旧版后请强制刷新。静态主机还需用 `application/wasm` 返回 `.wasm` 文件。
 
 静态版无建房、加入、观战和远程重连功能。加载页面和卡图会请求本站静态资源，游戏无需后端服务。
 
