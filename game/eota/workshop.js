@@ -56,12 +56,12 @@ function change(id,delta){
     renderDraft();
 }
 function studio(){
-    const packs=[{id:'standard',name:'基础内容'},{id:'tutorial',name:'教学旅团'},...custom()];
+    const packs=[{id:'standard',name:'基础内容'},{id:'dawn',name:'第一弹 · 破晓'},{id:'tutorial',name:'教学旅团'},...custom()];
     app(heading('创作中心','WORKSHOP',button('importPack','导入内容包')+button('newCard',icon('pen')+'创作卡牌','','primary'))+
     `<div class="columns"><section class="stack"><h2>内容包</h2>${packs.map(({id,name,version},i)=>`<div class="row">
         <label class="check"><input type="checkbox" value="${h(id)}" name="pack" ${s.ids.includes(id)?'checked':''}>
         <span>${h(name)}<small>${h(id)}　${h(version)}</small></span></label>
-        <div class="actions">${i>=2?button('manage','编辑',id)+button('uninstall','移除',id):''}${button('exportPack','导出',id)}</div></div>`).join('')}
+        <div class="actions">${i>=3?button('manage','编辑',id)+button('uninstall','移除',id):''}${button('exportPack','导出',id)}</div></div>`).join('')}
         <div class="actions end">${button('applyPacks','保存并加载','','primary')}</div></section>
         <aside class="panel"><small>CONTENT PACKS</small><h2>从一张卡开始</h2>
         <p>可以新建一张随从卡，或从图鉴复制已有卡牌。修改卡牌定义后，会使用与桌面端相同的编译器校验。</p>
@@ -70,7 +70,7 @@ function studio(){
 }
 async function install(raw,enable=false){
     const info=await call('verify',raw);
-    if(['standard','tutorial'].includes(info.id))throw Error('请换一个包 ID，不能覆盖内置包。');
+    if(['standard','dawn','tutorial'].includes(info.id))throw Error('请换一个包 ID，不能覆盖内置包。');
     if(custom().some(p=>p.id===info.id)&&!enable&&!confirm('替换同名的内容包？'))return;
     const ids=enable?[...new Set([...s.ids,info.id])]:s.ids;
     const old=s.data.get(info.id);

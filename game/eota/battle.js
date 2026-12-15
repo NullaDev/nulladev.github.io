@@ -1,5 +1,8 @@
 import { $,h,state as s,actions,app,header,call,go,run,toast,modal,close,button,select,command,card,tile,art,prof,deckSelect,validate,cache,store,read,heading,chooseFile,download } from './app.js';
+import { inspection, face } from './inspection.js';
+import { battleDisplay, canExpand, isExpanded, toggleFullscreen } from './display.js';
 import { icon } from './icons.js';
+import { bindHistory, historyButton, preserveHistory, updateHistory } from './history.js';
 
 let snap, selected, mulligan=new Set(), polling, auto, position, replayCount, lastFrame, mode, lastSettings, speed=1;
 const names=['玩家一','玩家二'];
@@ -29,9 +32,10 @@ async function start(settings){
     begin(result,settings.ai?'ai':'hotseat');
 }
 function begin(result,type){
+    $('.battle-log')?.remove();
     mode=type; close();selected=null;mulligan.clear();
     s.mode=({ai:'人机对战',hotseat:'本机双人',online:'联机对战',spectate:'观战',replay:'对局回放'})[mode];
-    header();window.scrollTo(0,0);
+    battleDisplay(true);header();window.scrollTo(0,0);
     snap=result;lastFrame=null;
     if(mode==='hotseat')handoff();else board(result.view);
     clearInterval(polling);
@@ -48,7 +52,8 @@ function begin(result,type){
     }
 }
 function handoff(){
-    app(`<section class="loading"><img src="./crest.svg" width="66" alt=""><small>本机双人 · 交接</small><h1>请交给${names[my(snap.view)]}</h1>
+    previewCards.clear();displayed=null;
+    app(`<section class="loading handoff"><img src="./crest.svg" width="66" alt=""><small>本机双人 · 交接</small><h1>请交给${names[my(snap.view)]}</h1>
         <p>对手的计划已经隐藏</p>${button('take','我是'+names[my(snap.view)]+'，继续对局','','primary')}</section>`);
 }
 function remaining(){
@@ -68,75 +73,157 @@ async function receive(next){
     const frames=next.frames.filter(f=>eventText(f));
     if(frames.length) {
         lastFrame=frames.at(-1);
-        if(!speed) {board(next.view);return}
+        if(!speed) {board(next.view);await updateHistory();return}
         for(const f of frames.slice(-9)){board(f.view,f,true);await delay(215/speed)}
     }
     board(next.view,lastFrame);
+    if(next.frames.length)await updateHistory();
 }
-function player(v,id,side) {
+let displayed, focusKey, pinnedKey;
+const previewCards = new Map();
+
+function previewKey(kind, id, instance, entity) {
+    const key = kind + ':' + id;
+    previewCards.set(key, {instance,entity});
+    return `data-peek="${h(key)}"`;
+}
+function preview(key) {
+    const item=previewCards.get(key), panel=$('#preview');
+    if(!item || !panel || focusKey===key) return;
+    focusKey=key;
+    panel.innerHTML=inspection(face(item.instance),item.instance,item.entity);
+    panel.scrollTop=0;
+}
+function enlarge(key) {
+    const item=previewCards.get(key);
+    if (!item) return;
+    const c=face(item.instance);
+    modal('卡牌详情',`<div class="inspection expanded">${inspection(c,item.instance,item.entity)}</div>`);
+}
+
+function player(v,id) {
     const p=v.players[id], own=id===v.private?.playerId;
     const title=mode==='ai'&&id===1?'AI':mode==='online'?(own?'你':'对手'):names[id];
-    return `<div class="player ${side}"><span class="portrait">${h(s.catalog.professions.find(pr=>pr.id===p.profession)?.crest)}</span>
-      <div><strong>${title} · ${h(prof(p.profession))}</strong><div class="health"><i style="width:${Math.max(0,Math.min(100,p.heroHealth/p.heroMaximumHealth*100))}%"></i></div></div>
-      <b class="hp">♥ ${p.heroHealth}</b>
-      <span class="energy">◆ ${own? v.private.availableCost+' / ':''}${p.maxCost} 费</span>
-      <span class="muted">手牌 ${p.handCount}　牌库 ${p.deckCount}</span>
-      ${button('discard','弃牌 '+p.discard.length,id,'plain')}
-      <b class="ready">${p.submitted?'已确认':''}</b></div>`;
+    const label=title+' · '+prof(p.profession);
+    const crest=s.catalog.professions.find(pr=>pr.id===p.profession)?.crest;
+    const ratio=Math.max(0,Math.min(100,p.heroHealth/p.heroMaximumHealth*100));
+    const mods=[p.mechanicalAttackBonus>0?'攻击+'+p.mechanicalAttackBonus:'',p.mechanicalHealthBonus>0?'生命+'+p.mechanicalHealthBonus:''].filter(Boolean);
+    return `<button class="player" ${command('discard',id)} aria-label="${h(label)}，查看状态与弃牌">
+        <span class="portrait">${h(crest)}</span>
+        <span class="hero-name">${h(label)}<span class="health"><i style="width:${ratio}%"></i></span></span>
+        <b class="hp">♥ ${p.heroHealth}</b>
+        ${own?'':`<span class="energy">◆ ${p.maxCost}</span>`}
+        <span class="piles">手牌 ${p.handCount}　牌库 ${p.deckCount}　弃牌 ${p.discard.length}</span>
+        ${mods.length?`<span class="bonuses">机械${mods.join(' ')}</span>`:''}
+        ${p.submitted?'<span class="ready">已确认</span>':''}</button>`;
 }
-function lane(v,l){
-    const own=my(v), laneId=l.laneId;
-    const enabled=selected!=null&&v.private?.planOptions.some(o=>o.cardInstanceId===selected && o.laneId===laneId && o.allowed);
+function lane(v,l,canAim) {
+    const own=my(v), id=l.laneId;
+    const allowed=canAim && v.private.planOptions.some(o=>o.cardInstanceId===selected && o.laneId===id && o.allowed);
     function half(seat) {
-        const a=seat===0?l.playerOne:l.playerTwo;
-        const pieces=v.entities.filter(e=>e.controllerId===seat&&e.laneId===laneId);
-        const planned=seat===v.private?.playerId?v.private.planning.filter(p=>p.laneId===laneId):[];
-        const unit=e=>{
-            const c=card(e.card.prototypeId);
-            return `<button class="unit ${e.card.cardKind==='Field'?'field':''}" ${command('unit',e.entityId)}>
-            <img src="${art(c)}" alt=""><span>${h(c.name)}</span>
-            <b>${e.currentHealth!=null?`${e.attack} / ${e.currentHealth}`:'耐久 '+(e.fieldEnergy??'∞')}</b></button>`;
-        };
-        return `<div class="half"><small title="以太">${a.etherActivation>0?'◆ '+a.etherActivation:''}</small>${pieces.map(unit).join('')}
-            ${planned.map(p=>`<span class="pending">${h(card(p.card.prototypeId).name)}</span>`).join('')}</div>`;
+        const side=seat===0?l.playerOne:l.playerTwo;
+        const pieces=v.entities.filter(e=>e.controllerId===seat&&e.laneId===id);
+        const plans=seat===v.private?.playerId?v.private.planning.filter(p=>p.laneId===id):[];
+        function slot(kind) {
+            const plan=plans.find(p=>p.card.cardKind===kind);
+            const entity=pieces.find(e=>e.card.cardKind===kind);
+            const instance=plan?.card??entity?.card;
+            const field=kind==='Field', type=field?'field':'minion';
+            if(!instance) return `<div class="slot ${type}" aria-hidden="true"></div>`;
+            const c=face(instance);
+            const key=plan?'plan:'+plan.planCommandId:'unit:'+entity.entityId;
+            previewCards.set(key,{instance,entity:plan?null:entity});
+            const stats=field ? '耐久 '+((plan?c.durability:entity.fieldEnergy)??'∞') :
+                (plan?c.attack:entity.attack)+' / '+(plan?c.health:entity.currentHealth);
+            return `<button class="unit ${type} ${plan?'pending':''}" data-peek="${h(key)}" ${command('viewCard',key)}
+                aria-label="${h(c.name+'，'+stats+(plan?'，已规划':''))}">
+                <img src="${art(c)}" alt=""><span>${h(c.name)}</span><b>${h(stats)}</b></button>`;
+        }
+        const spells=plans.filter(p=>p.card.cardKind==='Spell').length;
+        return `<div class="half">
+            ${slot('Field')}${slot('Minion')}
+            ${side.etherActivation>0?`<small class="ether" aria-label="以太 ${side.etherActivation}">◆${side.etherActivation}</small>`:''}
+            ${spells?`<small class="spell-count">${icon('cards')}${spells}</small>`:''}
+        </div>`;
     }
-    return `<div class="lane ${enabled?'target':''} ${l.frozen?'frozen':''}">
-        ${half(1-own)}<div class="lane-no">${laneId+1} 路 ${l.frozen?'❄':''}${l.locked?'锁':''}</div>${half(own)}
-        ${enabled?`<button class="place" ${command('place',laneId)}>部署至 ${laneId+1} 路</button>`:''}</div>`;
+    const label=`${id+1} 路${l.frozen?' ❄':''}${l.locked?' 锁':''}`;
+    return `<div class="lane ${allowed?'target':''} ${l.frozen?'frozen':''}" ${allowed?command('place',id):''}>
+        ${half(1-own)}
+        ${allowed?`<button class="lane-no place" ${command('place',id)}>部署 · ${label}</button>`:`<div class="lane-no">${label}</div>`}
+        ${half(own)}</div>`;
 }
-function board(v,frame=null,anim=false){
+function board(v,frame=null,anim=false) {
     const priv=v.private, done=v.status!=='Active', replay=mode==='replay', mull=v.stage==='Mulligan';
     const editable=!replay&&!done&&!anim&&priv&&!waiting(v)&&['Mulligan','Planning'].includes(v.stage);
     const current=priv?.hand.find(c=>c.cardInstanceId===selected);
-    const c=current?card(current.prototypeId):null;
+    const c=current?face(current):null;
+    const canAim=editable&&!mull&&!!c;
+    const previous=displayed?.turn===v.turn && displayed?.stage===v.stage && !anim;
+    const offsets=['.lanes','.hand','.plans'].map(sel=>previous?$(sel)?.scrollLeft??0:0);
+    displayed=v;
+    previewCards.clear();
+    focusKey=null;
     const hand=priv?.hand.map(x=>{
-        const active=mull?mulligan.has(x.cardInstanceId):selected===x.cardInstanceId;
-        const used=priv.planning.some(p=>p.card.cardInstanceId===x.cardInstanceId);
-        const valid=mull||priv.planOptions.some(o=>o.allowed && o.cardInstanceId===x.cardInstanceId);
-        return tile({...card(x.prototypeId),cost:x.cost,attack:x.attack,health:x.maximumHealth},command('hand',x.cardInstanceId),[active?'chosen':'',used?'used':'',valid?'':'dim'].join(' '));
+        const id=x.cardInstanceId;
+        const active=mull?mulligan.has(id):selected===id;
+        const used=priv.planning.some(p=>p.card.cardInstanceId===id);
+        const valid=mull||priv.planOptions.some(o=>o.allowed && o.cardInstanceId===id);
+        const attrs=command(editable?'hand':'viewCard',editable?id:'hand:'+id)+' '+previewKey('hand',id,x)+' aria-pressed="'+active+'"';
+        return tile(face(x),attrs,[active?'chosen':'',used?'used':'',valid?'':'dim',mull&&active?'swap':''].join(' '));
     }).join('')||'';
-    const hint=anim?'同步结算中…':done?'对局结束':waiting(v)?'已确认，等待对方…':mull?'点选要换掉的手牌，也可以全部保留。':c?c.name+' · '+c.description:'选择一张手牌，再点击高亮路线。';
+    const message=eventText(frame);
+    const hint=anim?(message||'同步结算中…'):done?'对局结束':waiting(v)?'已确认，等待对方…':mull?'点选换牌，长按或右键查看卡效。':
+        c?c.name+(c.global?' · 确认施放全局法术':' · 选择高亮路线'):'选择手牌，再点亮起的路号。';
     const winner=v.outcome==='PlayerOneWon'?0:1;
     const outcome=v.status==='Failed'?'规则结算失败':v.outcome==='Draw'?'平局':
         mode==='online'?(winner===my(v)?'你获胜了':'对手获胜'):
         mode==='ai'?(winner===0?'你获胜了':'AI 获胜'):names[winner]+'获胜';
-    app(`<section class="arena"><div class="match-head">
-        <strong>第 ${v.turn} 回合　·　${done?'已结束':phase(v)}</strong><span id="deadline">${remaining()}</span>
-        ${snap.connection&&snap.connection!=='Connected'?button('reconnect','重新连接'):''}
-        <div class="actions">${mode==='online'&&s.links?button('invites','邀请'):''}${local()?button('save','保存回放'):''}
-        ${replay?'':button('speed',speed?'动画 '+speed+'×':'跳过动画')}</div></div>
-        ${player(v,enemy(v),'top')}
-        <div class="lanes ${selected!=null?'aim':''}" style="--count:${v.lanes.length}">${v.lanes.map(l=>lane(v,l)).join('')}</div>
-        ${player(v,my(v),'bottom')}
-        <div class="event">${h(eventText(frame)||'双方秘密规划 · 确认后同时结算')}</div>
+    const plans=priv?.planning.map(p=>{
+        const key='plan:'+p.planCommandId;
+        const label=card(p.card.prototypeId).name+' · '+(p.laneId==null?'全局':(p.laneId+1)+' 路');
+        return `<button class="plan" ${previewKey('plan',p.planCommandId,p.card)} ${editable?command('cancel',p.planCommandId):command('viewCard',key)}
+            aria-label="${editable?'撤销 ':''}${h(label)}">${h(label)}${editable?' ×':''}</button>`;
+    }).join('')??'';
+    const commit=editable?button('commit',mull?(mulligan.size?'换掉 '+mulligan.size+' 张':'保留起手'):'确认回合','','primary'):'';
+    const expand=canExpand?`<button class="plain expand" ${command('expand')} title="${isExpanded()?'退出全屏':'全屏'}" aria-label="${isExpanded()?'退出全屏':'全屏'}" aria-pressed="${isExpanded()}">${icon('expand')}</button>`:'';
+    const restoreHistory=preserveHistory();
+    app(`<section class="arena">
+        <aside class="reader">
+            <div class="reader-head"><span>${icon('cards')}卡牌详情</span>${button('zoom',icon('expand')+'放大','','plain')}</div>
+            <div id="preview" class="inspection" tabindex="0"></div>
+        </aside>
+        <div class="bar top">
+            <div class="bar-start">${button('menu',icon('settings')+'菜单','','plain')}${historyButton()}<span class="mode-title">${h(s.mode)}</span></div>
+            ${player(v,enemy(v))}
+            <div class="bar-end">
+            ${snap.connection&&snap.connection!=='Connected'?button('reconnect','重新连接'):''}
+            ${!replay?button('speed',speed?'动画 '+speed+'×':'跳过动画','','plain'):''}${expand}</div>
+        </div>
+        <div class="lanes" style="--count:${v.lanes.length}">${v.lanes.map(l=>lane(v,l,canAim)).join('')}</div>
+        <div class="bar bottom">
+            <div class="bar-start turn"><strong>第 ${v.turn} 回合</strong><span>${done?'已结束':phase(v)}</span><b id="deadline">${remaining()}</b></div>
+            ${player(v,my(v))}
+            <div class="bar-end">${priv?`<b class="energy">◆ ${priv.availableCost}/${v.players[my(v)].maxCost} 费</b>`:''}${commit}</div>
+        </div>
+        <div class="orders">
         ${replay?replayControls():done&&!anim?`<div class="actions result"><h2>${outcome}</h2>${local()?button('again','再来一局','','primary'):''}${button('leave','返回大厅')}</div>`:
-        priv?`<div class="orders"><span>${h(hint)}</span><div class="actions">
-        ${c?button('detail','详情',c.id):''}${editable&&!mull&&c?.global?button('place','施放全局法术','global','primary'):''}
-        ${editable?button('commit',mull?(mulligan.size?'换掉 '+mulligan.size+' 张':'保留起手'):'确认回合','','primary'):''}</div></div>
-        <div class="plans">${priv.planning.map(p=>button('cancel',h(card(p.card.prototypeId).name)+' · '+(p.laneId==null?'全局':(p.laneId+1)+' 路')+(editable?' ×':''),p.planCommandId,'plan')).join('')}</div>
-        <div class="hand">${hand}</div>`:'<p class="center">观战席 · 仅展示公开信息</p>'}
+        priv?`${plans?`<div class="plans">${plans}</div>`:''}
+            ${!plans||canAim||anim?`<span class="hint">${h(hint)}</span>`:''}
+            ${canAim&&c.global?button('place','施放全局法术','global','primary'):''}
+            ${canAim?button('unselect','取消选牌','','plain'):''}`:
+            '<span>观战席 · 仅展示公开信息</span>'}
+        </div>
+        ${hand&&!done&&!replay?`<div class="hand">${hand}</div>`:''}
+        ${message&&!anim?`<div class="event">${h(message)}</div>`:''}
     </section>`);
-    if(!anim&&current) $('.hand .chosen')?.scrollIntoView({block:'nearest',inline:'nearest'});
+    restoreHistory();
+    pinnedKey=current?'hand:'+selected:previewCards.keys().next().value;
+    if (pinnedKey) preview(pinnedKey);
+    else {
+        $('[data-cmd="zoom"]').hidden=true;
+        $('#preview').innerHTML='<div class="no-card"><img src="./crest.svg" alt=""><p>选择场上的牌查看效果</p></div>';
+    }
+    ['.lanes','.hand','.plans'].forEach((sel,i)=>{const row=$(sel);if(row)row.scrollLeft=offsets[i]});
     const seek=$('#seek');if(seek) seek.onchange=()=>run(()=>showFrame(+seek.value));
 }
 async function submit(payload){
@@ -166,16 +253,74 @@ function replayControls(){
         <input type="range" min="0" max="${replayCount-1}" id="seek" value="${position}"><span>${position+1} / ${replayCount}</span></div>`;
 }
 async function showFrame(i){
+    const rewind=i<position;
     position=Math.min(replayCount-1,Math.max(0,i));
     if(position===replayCount-1)stopPlay();
     const info=await call('frame',position);
-    snap=info;board(info.view,info);
+    snap=info;board(info.view,info);await updateHistory(rewind);
 }
 function stopPlay(){clearInterval(auto);auto=null}
 async function leave(){
-    clearInterval(polling); stopPlay(); close(); await call('close');s.mode=null;mode=null;s.links=null;go('home');
+    clearInterval(polling); stopPlay(); close(); await call('close');previewCards.clear();displayed=null;battleDisplay(false);s.mode=null;mode=null;s.links=null;go('home');
+}
+function bindInspection(){
+    const area=$('#app');
+    const item=e=>e.target.closest('[data-peek]');
+    area.addEventListener('pointerover',e=>{
+        if(e.pointerType==='mouse'&&item(e))preview(item(e).dataset.peek);
+    });
+    area.addEventListener('pointerout',e=>{
+        if(e.pointerType==='mouse'&&item(e)&&!item(e).contains(e.relatedTarget))preview(pinnedKey);
+    });
+    area.addEventListener('focusin',e=>{if(item(e))preview(item(e).dataset.peek)});
+    area.addEventListener('focusout',e=>{if(item(e))preview(pinnedKey)});
+    area.addEventListener('contextmenu',e=>{
+        if(!item(e))return;
+        e.preventDefault();
+        if(!press)enlarge(item(e).dataset.peek);
+    });
+    // Long press reads a card without selecting, redrawing or cancelling it.
+    let press, suppress;
+    function clear(){
+        clearTimeout(press?.timer);
+        press=null;
+    }
+    area.addEventListener('pointerdown',e=>{
+        clear();suppress=null;
+        const el=item(e);
+        if(!el || e.pointerType==='mouse' || !e.isPrimary)return;
+        press={x:e.clientX,y:e.clientY,timer:setTimeout(()=>{
+            if(!el.isConnected || $('#dialog').open)return;
+            suppress=el;
+            enlarge(el.dataset.peek);
+        },420)};
+    });
+    area.addEventListener('pointermove',e=>{
+        if(press && Math.hypot(e.clientX-press.x,e.clientY-press.y)>9)clear();
+    });
+    for(const name of ['pointerup','pointercancel'])document.addEventListener(name,clear,true);
+    area.addEventListener('click',e=>{
+        if(suppress&&suppress===item(e)){
+            e.preventDefault();e.stopPropagation();suppress=null;
+        }
+    },true);
+    document.addEventListener('keydown',e=>{
+        if(!$('.arena') || $('#dialog').open || e.repeat || s.busy)return;
+        if(e.key==='Escape'&&$('.battle-log')){actions.history();return}
+        if(e.key==='Escape'&&selected!=null&&snap.view.stage==='Planning')actions.unselect();
+        if(e.key==='i'&&!e.ctrlKey&&!e.metaKey&&!e.altKey)enlarge(focusKey);
+    });
+}
+function menu(){
+    modal('对局菜单',`<div class="stack">
+        <p>点「记录」可展开或收起对战记录。点选手牌，再点高亮的路号部署。点场上的牌可查看详情。长按、右键或按 I 放大当前卡牌，查看时不会出牌。</p>
+        ${mode==='online'&&s.links?button('invites','邀请'):''}
+        ${local()?button('save','保存回放'):''}
+        ${button('exit','退出对局','','ghost')}</div>`);
 }
 export function arena(){
+    bindInspection();
+    bindHistory();
     Object.assign(actions,{
         cpu:()=>setup(true),hotseat:()=>setup(false),
         begin:type=>start({one:s.deckList[$('#one').value],two:s.deckList[$('#two').value],ai:type==='ai'?$('#difficulty').value:null}),
@@ -189,13 +334,13 @@ export function arena(){
         leave, hand(id){
             const v=snap.view,x=v.private.hand.find(c=>c.cardInstanceId===id);
             if(!x)return;
-            if(waiting(v))return actions.detail(x.prototypeId);
+            if(waiting(v))return enlarge('hand:'+id);
             if(v.stage==='Mulligan'){
                 if(mulligan.has(id))mulligan.delete(id);else mulligan.add(id);
                 selected=id;
             }else {
                 const opts=v.private.planOptions.filter(o=>o.cardInstanceId===id);
-                if(!opts.some(o=>o.allowed)){toast(why[opts[0]?.reason]||'当前无法打出这张牌。');return actions.detail(x.prototypeId)}
+                if(!opts.some(o=>o.allowed)){toast(why[opts[0]?.reason]||'当前无法打出这张牌。');return enlarge('hand:'+id)}
                 selected=selected===id?null:id;
             }
             board(v,lastFrame);
@@ -207,14 +352,18 @@ export function arena(){
         },
         cancel:id=>waiting(snap.view)?null:submit({kind:'cancelPlan',planCommandId:id}),
         commit:()=>submit(snap.view.stage==='Mulligan'?{kind:'submitMulligan',replacedCards:[...mulligan]}:{kind:'submitTurn'}),
-        unit(id){
-            const e=snap.view.entities.find(x=>x.entityId===id),c=card(e.card.prototypeId);
-            modal(c.name,`<div class="detail"><img src="${art(c)}" alt=""><div><h3>${e.currentHealth!=null?e.attack+' 攻击 · '+e.currentHealth+' / '+e.maximumHealth+' 生命':'耐久 '+(e.fieldEnergy??'∞')}</h3><p>${h(c.description)}</p><p>${h(e.keywords.map(k=>k.kind).join(' · '))}　蓄能 ${e.storedCharge}</p></div></div>`);
+        menu, expand:toggleFullscreen, viewCard:enlarge, zoom:()=>enlarge(focusKey),
+        unselect(){selected=null;board(snap.view,lastFrame)},
+        discard(id){
+            const p=displayed.players[id];
+            const buffs=[p.mechanicalAttackBonus>0?'攻击力+'+p.mechanicalAttackBonus:'',p.mechanicalHealthBonus>0?'生命+'+p.mechanicalHealthBonus:''].filter(Boolean);
+            modal(prof(p.profession)+' · 弃牌堆',`<p>生命 ${p.heroHealth}/${p.heroMaximumHealth}　费用上限 ${p.maxCost}　手牌 ${p.handCount}　牌库 ${p.deckCount}　弃牌 ${p.discard.length}</p>
+                ${buffs.length?`<p>从手牌部署的机械获得${h(buffs.join('、'))}</p>`:''}
+                <div class="grid">${p.discard.map(x=>tile(face(x))).join('')||'暂无弃牌'}</div>`,true);
         },
-        discard:id=>modal('弃牌堆',`<div class="grid">${snap.view.players[id].discard.map(x=>tile(card(x.prototypeId))).join('')||'暂无弃牌'}</div>`,true),
         speed(){speed=speed===1?2:speed===2?0:1;board(snap.view,lastFrame)},
         async save(){
-            const raw=await call('save'),id=Date.now().toString();
+            const raw=await call('save'),id=Date.now().toString();close();
             await cache('replay:'+id,raw);
             store('replays',[{id,name:s.mode+' · 第 '+snap.view.turn+' 回合 · '+new Date().toLocaleString()},...read('replays',[])]);
             toast('已保存到对局回放');

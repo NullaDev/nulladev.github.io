@@ -1,4 +1,5 @@
 import { icon, sigil } from './icons.js';
+import { inspection } from './inspection.js';
 import { arena } from './battle.js';
 import { workshop } from './workshop.js';
 
@@ -60,20 +61,19 @@ export async function cache(key,data) {
 export const prof=id=>state.catalog.professions.find(p=>p.id===id)?.name??id;
 export const card=id=>state.cards.get(id)??{id,name:id,description:'',kind:'',cost:'?'};
 export const art=c=>{
-    const m=/^pack:\/\/(standard|tutorial)\/Art\/([a-z0-9_.-]+)\.png$/i.exec(c.texturePath||'');
+    const m=/^pack:\/\/(standard|dawn|tutorial)\/Art\/([a-z0-9_.-]+)\.png$/i.exec(c.texturePath||'');
     return m?`./art/${m[1]}/${m[2]}.webp`:'./crest.svg';
 };
 export function tile(c,attrs='',classes='') {
-    return `<button ${attrs||command('detail',c.id)} class="card ${classes}" title="${h(c.name+' · '+c.description)}">
+    return `<button ${attrs||command('detail',c.id)} class="card ${classes}" aria-label="${h(c.name+'，'+c.cost+'费，'+c.description)}">
       <div class="picture"><img loading="lazy" alt="" src="${art(c)}"><b class="cost">${h(c.cost)}</b></div>
       <strong>${h(c.name)}</strong><span class="card-kind">${h(c.typeLabel)}</span>
+      <span class="card-effect">${h(c.description||'无额外效果。')}</span>
       ${c.attack!=null?`<div class="stats"><b>${h(c.attack)}</b><b>${h(c.health)}</b></div>`:''}</button>`;
 }
 export function detail(id) {
     const c=card(id);
-    modal(c.name,`<div class="detail"><img src="${art(c)}" alt=""><div><small>${h(prof(c.profession))} · ${h(c.typeLabel)}</small>
-    <h3>${c.cost} 费 ${c.attack!=null?` · ${c.attack} 攻击 · ${c.health} 生命`:''}${c.durability?' · 耐久 '+c.durability:''}</h3>
-    <p>${h(c.description||'无额外效果')}</p><p class="sub">${h(c.keywords?.join(' · '))}</p></div></div>
+    modal('卡牌详情',`<div class="inspection expanded">${inspection(c)}</div>
     <code>${h(c.id)}</code>${state.mode?'':`<div class="actions end">${button('clone','以此卡创建新卡',id)}</div>`}`);
 }
 export async function localText(path) {
@@ -81,7 +81,7 @@ export async function localText(path) {
     if(!r.ok) throw Error('缺少文件 '+path);return r.text();
 }
 export async function packageText(id) {
-    if(!state.data.has(id)) state.data.set(id,['standard','tutorial'].includes(id)?await localText(id+'.json'):await cache('pack:'+id));
+    if(!state.data.has(id)) state.data.set(id,['standard','dawn','tutorial'].includes(id)?await localText(id+'.json'):await cache('pack:'+id));
     const text=state.data.get(id); if(!text) throw Error('未找到内容包 '+id); return text;
 }
 export async function loadCatalog(ids) {
@@ -105,9 +105,9 @@ export async function validate(deck,protocol=state.protocol.json) {
 }
 const nav=[['home','对战大厅','battle'],['cards','卡牌图鉴','cards'],['decks','牌组工坊','deck'],['studio','创作中心','pen'],['replays','对局回放','history']];
 export function header() {
+    if (state.mode) { $('#nav').replaceChildren(); return; }
     $('#nav').innerHTML=`<button class="brand plain" ${command('nav','home')}><img src="./crest.svg" width="38" alt="">EOTA</button>`+
-        (state.mode?`<div class="nav-title">${h(state.mode)}</div><div class="actions">${button('exit','退出对局','','ghost')}</div>`:
-        `<nav>${nav.map(([id,t,ic])=>button('nav',icon(ic)+t,id,'plain '+(state.page===id?'active':''))).join('')}</nav><div class="actions"><span class="badge"><i></i>${state.online?'联机版':'静态版'}</span><button title="游戏指南" aria-label="游戏指南" class="plain" data-cmd="guide">${icon('help')}</button></div>`);
+        `<nav>${nav.map(([id,t,ic])=>button('nav',icon(ic)+t,id,'plain '+(state.page===id?'active':''))).join('')}</nav><div class="actions"><span class="badge"><i></i>${state.online?'联机版':'静态版'}</span><button title="游戏指南" aria-label="游戏指南" class="plain" data-cmd="guide">${icon('help')}</button></div>`;
 }
 export function home(){
     const mode=(id,ic,title,sub,accent)=>`<button class="mode ${accent}" ${command(id)}><span class="sigil">${sigil(ic)}</span><span><strong>${title}</strong><span>${sub}</span></span>${icon('right')}</button>`;
@@ -127,8 +127,13 @@ export function home(){
 }
 function guide(){
     modal('第一局怎么玩',`<h3>01　选择一套牌组</h3><p>快速对战使用默认牌组迎战 AI。开局可以点选不想保留的手牌，再确认换牌。</p>
-    <h3>02　同时规划</h3><p>选中手牌，点击高亮的路线部署。全局法术无需指定路线。提交前可以撤回计划，费用会退回。</p>
+    <h3>02　同时规划</h3><p>点选手牌，再点高亮的路号部署。左侧显示卡效，长按或右键可放大。全局法术无需指定路线。提交前可以撤回计划，费用会退回。</p>
     <h3>03　结算与胜负</h3><p>两人都确认后，同时揭示计划。随从在本路交战，敌方无人防守时攻击英雄。将对方英雄的生命降到零即可获胜。同一帧双方阵亡则平局。</p>
+    <h3>04　以太与自伤</h3><p>每路分别记录双方的以太等级。「以太活化1」让本路己方以太至少达到 1 级。从 0 级连续两次「以太活化1」，结果仍是 1 级。「共鸣2」要求本路己方以太至少有 2 级。</p>
+    <p>你的牌对己方英雄造成过伤害后，任一路的「赤晶疗所」都能在本回合结束时检查共鸣并治疗英雄。对方造成的伤害和疲劳不计入。</p>
+    <h3>05　看懂卡面时机</h3><p>双方部署 → 入场阶段 → 快速法术 → 移动 → 战斗前充能 → 战斗 → 慢速法术 → 回合结束效果 → 清理。</p>
+    <p>「入场时」只在这张牌进入战场时触发。「每回合入场阶段开始时」每回合检查一次，包括刚部署的牌，和本次部署引发的入场效果一起结算。战斗阶段开始时还没有决定谁参战。攻击时只看主动攻击，战斗时也包括防守。</p>
+    <h3>06　满血也算受到治疗</h3><p>满血时治疗「针线狂信徒」仍能增加攻击力。按实际恢复量计算的效果在此时数值为 0。增加最大生命不会触发治疗效果。</p>
     <p>本机双人请在交接提示出现后交换设备。自定义内容可在创作中心导入，进度只保存在当前浏览器。</p>`);
 }
 export function protocol(){

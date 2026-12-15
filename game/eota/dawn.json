@@ -1,0 +1,2726 @@
+{
+  "schemaVersion": "eota.content-pack/v3",
+  "id": "dawn",
+  "version": "1.0.0-pre-release.5",
+  "name": "\u7B2C\u4E00\u5F39 \u00B7 \u7834\u6653",
+  "hash": "c560961e56b29936a32f1b67c72f651c2ff47b21c851184086403d242265d81b",
+  "dependencies": [
+    {
+      "id": "standard",
+      "version": null,
+      "hash": null
+    }
+  ],
+  "cards": [
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-CORE-ARC-FLD-010",
+      "source": "core",
+      "profession": "arcanist",
+      "kind": "field",
+      "cost": 1,
+      "nameLocalizationKey": "card.EOTA-CORE-ARC-FLD-010.name",
+      "descriptionLocalizationKey": "card.EOTA-CORE-ARC-FLD-010.description",
+      "texturePath": "pack://dawn/Art/EOTA-CORE-ARC-FLD-010.png",
+      "effects": [
+        {
+          "id": "turnEnd",
+          "trigger": {
+            "kind": "turnEnd"
+          },
+          "body": {
+            "kind": "summon",
+            "target": {
+              "kind": "friendlyLanes"
+            },
+            "prototype": "EOTA-TOKEN-ARC-MIN-001"
+          },
+          "condition": {
+            "kind": "not",
+            "condition": {
+              "kind": "exists",
+              "target": {
+                "kind": "friendlyMinions"
+              }
+            }
+          }
+        },
+        {
+          "id": "entryStage",
+          "trigger": {
+            "kind": "entryStage"
+          },
+          "body": {
+            "kind": "parallel",
+            "children": [
+              {
+                "kind": "modifyNumber",
+                "target": {
+                  "kind": "friendlyMinions",
+                  "filter": {
+                    "tag": "bloodCrystal"
+                  }
+                },
+                "attribute": "attack",
+                "operation": "add",
+                "amount": 3,
+                "duration": 1
+              },
+              {
+                "kind": "removeKeyword",
+                "target": {
+                  "kind": "friendlyMinions",
+                  "filter": {
+                    "tag": "bloodCrystal"
+                  }
+                },
+                "keyword": "guard",
+                "duration": 1
+              }
+            ]
+          },
+          "condition": {
+            "kind": "compare",
+            "left": "lane.clearedLastTurn",
+            "operator": "greaterOrEqual",
+            "right": 1
+          }
+        }
+      ],
+      "lifetime": {
+        "kind": "finite",
+        "energy": 2
+      }
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-CORE-ARC-MIN-011",
+      "source": "core",
+      "profession": "arcanist",
+      "kind": "minion",
+      "cost": 2,
+      "nameLocalizationKey": "card.EOTA-CORE-ARC-MIN-011.name",
+      "descriptionLocalizationKey": "card.EOTA-CORE-ARC-MIN-011.description",
+      "texturePath": "pack://dawn/Art/EOTA-CORE-ARC-MIN-011.png",
+      "effects": [
+        {
+          "id": "selfDied",
+          "trigger": {
+            "kind": "selfDied"
+          },
+          "body": {
+            "kind": "generate",
+            "target": {
+              "kind": "friendlyHero"
+            },
+            "prototype": "EOTA-TOKEN-ARC-SPL-001",
+            "count": 1
+          }
+        }
+      ],
+      "attack": 2,
+      "health": 3
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-ARC-FIE-001",
+      "source": "core",
+      "profession": "arcanist",
+      "kind": "field",
+      "cost": 2,
+      "nameLocalizationKey": "card.EOTA-DAWN-ARC-FIE-001.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-ARC-FIE-001.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-ARC-FIE-001.png",
+      "lifetime": {
+        "kind": "finite",
+        "energy": 2
+      },
+      "effects": [
+        {
+          "id": "entryStage",
+          "trigger": {
+            "kind": "entryStage"
+          },
+          "body": {
+            "kind": "generate",
+            "target": {
+              "kind": "friendlyHero"
+            },
+            "prototype": "EOTA-TOKEN-ARC-SPL-001",
+            "count": 1
+          },
+          "condition": {
+            "kind": "compare",
+            "left": "lane.clearedLastTurn",
+            "operator": "greaterOrEqual",
+            "right": 1
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-ARC-FIE-004",
+      "source": "core",
+      "profession": "arcanist",
+      "kind": "field",
+      "cost": 2,
+      "nameLocalizationKey": "card.EOTA-DAWN-ARC-FIE-004.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-ARC-FIE-004.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-ARC-FIE-004.png",
+      "lifetime": {
+        "kind": "finite",
+        "energy": 2
+      },
+      "effects": [
+        {
+          "id": "combatStage",
+          "trigger": {
+            "kind": "combatStage"
+          },
+          "body": {
+            "kind": "modifyNumber",
+            "target": {
+              "kind": "friendlyMinions"
+            },
+            "attribute": "incomingDamageAdjustment",
+            "operation": "add",
+            "amount": -2,
+            "duration": 1
+          },
+          "condition": {
+            "kind": "compare",
+            "left": "lane.clearedLastTurn",
+            "operator": "greaterOrEqual",
+            "right": 1
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-ARC-MIN-002",
+      "source": "core",
+      "profession": "arcanist",
+      "kind": "minion",
+      "cost": 3,
+      "nameLocalizationKey": "card.EOTA-DAWN-ARC-MIN-002.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-ARC-MIN-002.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-ARC-MIN-002.png",
+      "attack": 4,
+      "health": 3,
+      "keywords": [],
+      "effects": [
+        {
+          "id": "selfEntered",
+          "trigger": {
+            "kind": "selfEntered"
+          },
+          "body": {
+            "kind": "addKeyword",
+            "target": {
+              "kind": "self"
+            },
+            "keyword": "firstStrike"
+          },
+          "condition": {
+            "kind": "compare",
+            "left": "lane.clearedLastTurn",
+            "operator": "greaterOrEqual",
+            "right": 1
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-ARC-MIN-006",
+      "source": "core",
+      "profession": "arcanist",
+      "kind": "minion",
+      "cost": 4,
+      "nameLocalizationKey": "card.EOTA-DAWN-ARC-MIN-006.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-ARC-MIN-006.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-ARC-MIN-006.png",
+      "attack": 4,
+      "health": 5,
+      "keywords": [],
+      "effects": [
+        {
+          "id": "selfEntered",
+          "trigger": {
+            "kind": "selfEntered"
+          },
+          "body": {
+            "kind": "parallel",
+            "children": [
+              {
+                "kind": "clearEther",
+                "target": {
+                  "kind": "friendlyLanes"
+                }
+              },
+              {
+                "kind": "damage",
+                "target": {
+                  "kind": "enemyMinions"
+                },
+                "amount": 3
+              }
+            ]
+          },
+          "condition": {
+            "kind": "compare",
+            "left": "lane.ether",
+            "operator": "greaterOrEqual",
+            "right": 1
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-ARC-SPE-003",
+      "source": "core",
+      "profession": "arcanist",
+      "kind": "spell",
+      "cost": 1,
+      "nameLocalizationKey": "card.EOTA-DAWN-ARC-SPE-003.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-ARC-SPE-003.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-ARC-SPE-003.png",
+      "speed": "slow",
+      "targetScope": "lane",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "sequence",
+            "steps": [
+              {
+                "kind": "clearEther",
+                "target": {
+                  "kind": "friendlyLanes"
+                }
+              },
+              {
+                "kind": "ifElse",
+                "condition": {
+                  "kind": "compare",
+                  "left": "previous.scalar",
+                  "operator": "greaterOrEqual",
+                  "right": 1
+                },
+                "then": {
+                  "kind": "sequence",
+                  "steps": [
+                    {
+                      "kind": "summon",
+                      "target": {
+                        "kind": "friendlyLanes"
+                      },
+                      "prototype": "EOTA-TOKEN-ARC-MIN-001"
+                    },
+                    {
+                      "kind": "modifyNumber",
+                      "target": {
+                        "kind": "previousCreated",
+                        "targetType": "minion"
+                      },
+                      "attribute": "attack",
+                      "operation": "add",
+                      "amount": 2
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-ARC-SPE-005",
+      "source": "core",
+      "profession": "arcanist",
+      "kind": "spell",
+      "cost": 1,
+      "nameLocalizationKey": "card.EOTA-DAWN-ARC-SPE-005.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-ARC-SPE-005.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-ARC-SPE-005.png",
+      "speed": "fast",
+      "targetScope": "lane",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "parallel",
+            "children": [
+              {
+                "kind": "damage",
+                "target": {
+                  "kind": "friendlyHero"
+                },
+                "amount": 2
+              },
+              {
+                "kind": "modifyNumber",
+                "target": {
+                  "kind": "friendlyMinions"
+                },
+                "attribute": "attack",
+                "operation": "add",
+                "amount": 2,
+                "duration": 1
+              },
+              {
+                "kind": "ifElse",
+                "condition": {
+                  "kind": "compare",
+                  "left": "lane.ether",
+                  "operator": "greaterOrEqual",
+                  "right": 1
+                },
+                "then": {
+                  "kind": "parallel",
+                  "children": [
+                    {
+                      "kind": "clearEther",
+                      "target": {
+                        "kind": "friendlyLanes"
+                      }
+                    },
+                    {
+                      "kind": "modifyNumber",
+                      "target": {
+                        "kind": "friendlyMinions"
+                      },
+                      "attribute": "attack",
+                      "operation": "add",
+                      "amount": 2,
+                      "duration": 1
+                    },
+                    {
+                      "kind": "removeKeyword",
+                      "target": {
+                        "kind": "friendlyMinions"
+                      },
+                      "keyword": "guard",
+                      "duration": 1
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-CORE-ART-SPL-002",
+      "source": "core",
+      "profession": "artisan",
+      "kind": "spell",
+      "cost": 4,
+      "nameLocalizationKey": "card.EOTA-CORE-ART-SPL-002.name",
+      "descriptionLocalizationKey": "card.EOTA-CORE-ART-SPL-002.description",
+      "texturePath": "pack://dawn/Art/EOTA-CORE-ART-SPL-002.png",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "parallel",
+            "children": [
+              {
+                "kind": "parallel",
+                "children": [
+                  {
+                    "kind": "modifyNumber",
+                    "target": {
+                      "kind": "friendlyMinions",
+                      "scope": "all",
+                      "filter": {
+                        "tag": "mechanical"
+                      }
+                    },
+                    "attribute": "attack",
+                    "operation": "add",
+                    "amount": 1
+                  },
+                  {
+                    "kind": "modifyNumber",
+                    "target": {
+                      "kind": "friendlyMinions",
+                      "scope": "all",
+                      "filter": {
+                        "tag": "mechanical"
+                      }
+                    },
+                    "attribute": "maximumHealth",
+                    "operation": "add",
+                    "amount": 1
+                  }
+                ]
+              },
+              {
+                "kind": "parallel",
+                "children": [
+                  {
+                    "kind": "modifyNumber",
+                    "target": {
+                      "kind": "friendlyHand",
+                      "scope": "all",
+                      "filter": {
+                        "tag": "mechanical"
+                      }
+                    },
+                    "attribute": "attack",
+                    "operation": "add",
+                    "amount": 1
+                  },
+                  {
+                    "kind": "modifyNumber",
+                    "target": {
+                      "kind": "friendlyHand",
+                      "scope": "all",
+                      "filter": {
+                        "tag": "mechanical"
+                      }
+                    },
+                    "attribute": "maximumHealth",
+                    "operation": "add",
+                    "amount": 1
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ],
+      "speed": "slow",
+      "targetScope": "global"
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-CORE-ART-SPL-010",
+      "source": "core",
+      "profession": "artisan",
+      "kind": "spell",
+      "cost": 2,
+      "nameLocalizationKey": "card.EOTA-CORE-ART-SPL-010.name",
+      "descriptionLocalizationKey": "card.EOTA-CORE-ART-SPL-010.description",
+      "texturePath": "pack://dawn/Art/EOTA-CORE-ART-SPL-010.png",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "sequence",
+            "steps": [
+              {
+                "kind": "draw",
+                "target": {
+                  "kind": "friendlyHero"
+                },
+                "count": 1,
+                "filter": {
+                  "tag": "mechanical"
+                }
+              },
+              {
+                "kind": "ifElse",
+                "condition": {
+                  "kind": "compare",
+                  "left": "owner.researchAttack \u002B owner.researchHealth",
+                  "operator": "greaterOrEqual",
+                  "right": 1
+                },
+                "then": {
+                  "kind": "modifyNumber",
+                  "target": {
+                    "kind": "previousAffected",
+                    "targetType": "card"
+                  },
+                  "attribute": "cardCost",
+                  "operation": "add",
+                  "amount": -1
+                },
+                "else": {
+                  "kind": "parallel",
+                  "children": [
+                    {
+                      "kind": "modifyNumber",
+                      "target": {
+                        "kind": "previousAffected",
+                        "targetType": "card"
+                      },
+                      "attribute": "attack",
+                      "amount": 1,
+                      "operation": "add"
+                    },
+                    {
+                      "kind": "modifyNumber",
+                      "target": {
+                        "kind": "previousAffected",
+                        "targetType": "card"
+                      },
+                      "attribute": "maximumHealth",
+                      "amount": 1,
+                      "operation": "add"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "speed": "slow",
+      "targetScope": "global"
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-ART-MIN-003",
+      "source": "core",
+      "profession": "artisan",
+      "kind": "minion",
+      "cost": 2,
+      "nameLocalizationKey": "card.EOTA-DAWN-ART-MIN-003.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-ART-MIN-003.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-ART-MIN-003.png",
+      "attack": 2,
+      "health": 2,
+      "keywords": [],
+      "effects": [
+        {
+          "id": "selfEntered",
+          "trigger": {
+            "kind": "selfEntered"
+          },
+          "body": {
+            "kind": "modifyNumber",
+            "target": {
+              "kind": "friendlyHero"
+            },
+            "attribute": "nextTurnCost",
+            "operation": "add",
+            "amount": 1
+          },
+          "condition": {
+            "kind": "compare",
+            "left": "owner.researchAttack \u002B owner.researchHealth",
+            "operator": "greaterOrEqual",
+            "right": 1
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-ART-MIN-004",
+      "source": "core",
+      "profession": "artisan",
+      "kind": "minion",
+      "cost": 3,
+      "nameLocalizationKey": "card.EOTA-DAWN-ART-MIN-004.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-ART-MIN-004.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-ART-MIN-004.png",
+      "attack": 1,
+      "health": 4,
+      "keywords": [],
+      "tags": [
+        "mechanical"
+      ],
+      "effects": [
+        {
+          "id": "selfEntered",
+          "trigger": {
+            "kind": "selfEntered"
+          },
+          "body": {
+            "kind": "addKeyword",
+            "target": {
+              "kind": "self"
+            },
+            "keyword": "swift",
+            "duration": 1
+          },
+          "condition": {
+            "kind": "compare",
+            "left": "owner.researchAttack \u002B owner.researchHealth",
+            "operator": "greaterOrEqual",
+            "right": 2
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-ART-SPE-001",
+      "source": "core",
+      "profession": "artisan",
+      "kind": "spell",
+      "cost": 3,
+      "nameLocalizationKey": "card.EOTA-DAWN-ART-SPE-001.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-ART-SPE-001.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-ART-SPE-001.png",
+      "speed": "slow",
+      "targetScope": "global",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "parallel",
+            "children": [
+              {
+                "kind": "modifyNumber",
+                "target": {
+                  "kind": "friendlyMinions",
+                  "filter": {
+                    "tag": "mechanical"
+                  },
+                  "scope": "all"
+                },
+                "attribute": "maximumHealth",
+                "operation": "add",
+                "amount": 1
+              },
+              {
+                "kind": "modifyNumber",
+                "target": {
+                  "kind": "friendlyHero"
+                },
+                "attribute": "researchHealth",
+                "operation": "add",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-ART-SPE-002",
+      "source": "core",
+      "profession": "artisan",
+      "kind": "spell",
+      "cost": 3,
+      "nameLocalizationKey": "card.EOTA-DAWN-ART-SPE-002.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-ART-SPE-002.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-ART-SPE-002.png",
+      "speed": "slow",
+      "targetScope": "global",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "parallel",
+            "children": [
+              {
+                "kind": "modifyNumber",
+                "target": {
+                  "kind": "friendlyMinions",
+                  "filter": {
+                    "tag": "mechanical"
+                  },
+                  "scope": "all"
+                },
+                "attribute": "attack",
+                "operation": "add",
+                "amount": 1
+              },
+              {
+                "kind": "modifyNumber",
+                "target": {
+                  "kind": "friendlyHero"
+                },
+                "attribute": "researchAttack",
+                "operation": "add",
+                "amount": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-ART-SPE-005",
+      "source": "core",
+      "profession": "artisan",
+      "kind": "spell",
+      "cost": 2,
+      "nameLocalizationKey": "card.EOTA-DAWN-ART-SPE-005.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-ART-SPE-005.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-ART-SPE-005.png",
+      "speed": "fast",
+      "targetScope": "lane",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "parallel",
+            "children": [
+              {
+                "kind": "modifyNumber",
+                "target": {
+                  "kind": "friendlyMinions",
+                  "filter": {
+                    "tag": "mechanical"
+                  }
+                },
+                "attribute": "chargeRequirement",
+                "operation": "set",
+                "amount": 0,
+                "duration": 1
+              },
+              {
+                "kind": "draw",
+                "target": {
+                  "kind": "friendlyHero"
+                },
+                "count": 1
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-ART-SPE-006",
+      "source": "core",
+      "profession": "artisan",
+      "kind": "spell",
+      "cost": 2,
+      "nameLocalizationKey": "card.EOTA-DAWN-ART-SPE-006.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-ART-SPE-006.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-ART-SPE-006.png",
+      "speed": "slow",
+      "targetScope": "global",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "ifElse",
+            "condition": {
+              "kind": "compare",
+              "left": "owner.mechanicalDied",
+              "operator": "greaterOrEqual",
+              "right": 1
+            },
+            "then": {
+              "kind": "parallel",
+              "children": [
+                {
+                  "kind": "modifyNumber",
+                  "target": {
+                    "kind": "friendlyHero"
+                  },
+                  "attribute": "nextTurnCost",
+                  "operation": "add",
+                  "amount": 2
+                },
+                {
+                  "kind": "generate",
+                  "target": {
+                    "kind": "friendlyHero"
+                  },
+                  "prototype": "EOTA-TOKEN-ART-SPL-001",
+                  "count": 1
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-CORE-GUA-MIN-016",
+      "source": "core",
+      "profession": "guardian",
+      "kind": "minion",
+      "cost": 2,
+      "nameLocalizationKey": "card.EOTA-CORE-GUA-MIN-016.name",
+      "descriptionLocalizationKey": "card.EOTA-CORE-GUA-MIN-016.description",
+      "texturePath": "pack://dawn/Art/EOTA-CORE-GUA-MIN-016.png",
+      "effects": [],
+      "attack": 3,
+      "health": 4,
+      "keywords": [
+        "skirmisher",
+        "guard",
+        "replaceable"
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-CORE-GUA-SPL-013",
+      "source": "core",
+      "profession": "guardian",
+      "kind": "spell",
+      "cost": 3,
+      "nameLocalizationKey": "card.EOTA-CORE-GUA-SPL-013.name",
+      "descriptionLocalizationKey": "card.EOTA-CORE-GUA-SPL-013.description",
+      "texturePath": "pack://dawn/Art/EOTA-CORE-GUA-SPL-013.png",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "retarget",
+            "target": {
+              "kind": "friendlyHand",
+              "filter": {
+                "kind": "minion"
+              }
+            },
+            "body": {
+              "kind": "ifElse",
+              "condition": {
+                "kind": "hasKeyword",
+                "target": {
+                  "kind": "targets"
+                },
+                "keyword": "replaceable"
+              },
+              "then": {
+                "kind": "parallel",
+                "children": [
+                  {
+                    "kind": "parallel",
+                    "children": [
+                      {
+                        "kind": "modifyNumber",
+                        "target": {
+                          "kind": "targets"
+                        },
+                        "attribute": "attack",
+                        "amount": 1,
+                        "operation": "add"
+                      },
+                      {
+                        "kind": "modifyNumber",
+                        "target": {
+                          "kind": "targets"
+                        },
+                        "attribute": "maximumHealth",
+                        "amount": 1,
+                        "operation": "add"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "removeKeyword",
+                    "target": {
+                      "kind": "targets"
+                    },
+                    "keyword": "replaceable"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "speed": "slow",
+      "targetScope": "global"
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-GUA-MIN-001",
+      "source": "core",
+      "profession": "guardian",
+      "kind": "minion",
+      "cost": 2,
+      "nameLocalizationKey": "card.EOTA-DAWN-GUA-MIN-001.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-GUA-MIN-001.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-GUA-MIN-001.png",
+      "attack": 2,
+      "health": 2,
+      "keywords": [
+        "replaceable"
+      ],
+      "effects": [
+        {
+          "id": "selfEntered",
+          "trigger": {
+            "kind": "selfEntered"
+          },
+          "body": {
+            "kind": "generate",
+            "target": {
+              "kind": "friendlyHero"
+            },
+            "prototype": "EOTA-TOKEN-GUA-MIN-001",
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-GUA-MIN-002",
+      "source": "core",
+      "profession": "guardian",
+      "kind": "minion",
+      "cost": 3,
+      "nameLocalizationKey": "card.EOTA-DAWN-GUA-MIN-002.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-GUA-MIN-002.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-GUA-MIN-002.png",
+      "attack": 2,
+      "health": 4,
+      "keywords": [],
+      "effects": [
+        {
+          "id": "replacementEntered",
+          "trigger": {
+            "kind": "replacementEntered"
+          },
+          "body": {
+            "kind": "draw",
+            "target": {
+              "kind": "friendlyHero"
+            },
+            "count": 1
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-GUA-MIN-003",
+      "source": "core",
+      "profession": "guardian",
+      "kind": "minion",
+      "cost": 4,
+      "nameLocalizationKey": "card.EOTA-DAWN-GUA-MIN-003.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-GUA-MIN-003.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-GUA-MIN-003.png",
+      "attack": 3,
+      "health": 4,
+      "keywords": [],
+      "tags": [
+        "firearm"
+      ],
+      "effects": [
+        {
+          "id": "replacementEntered",
+          "trigger": {
+            "kind": "replacementEntered"
+          },
+          "body": {
+            "kind": "damage",
+            "target": {
+              "kind": "enemyMinions"
+            },
+            "amount": 3
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-GUA-MIN-005",
+      "source": "core",
+      "profession": "guardian",
+      "kind": "minion",
+      "cost": 3,
+      "nameLocalizationKey": "card.EOTA-DAWN-GUA-MIN-005.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-GUA-MIN-005.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-GUA-MIN-005.png",
+      "attack": 2,
+      "health": 3,
+      "keywords": [],
+      "effects": [
+        {
+          "id": "replacementEntered",
+          "trigger": {
+            "kind": "replacementEntered"
+          },
+          "body": {
+            "kind": "parallel",
+            "children": [
+              {
+                "kind": "modifyNumber",
+                "target": {
+                  "kind": "self"
+                },
+                "attribute": "attack",
+                "operation": "add",
+                "amount": 2
+              },
+              {
+                "kind": "modifyNumber",
+                "target": {
+                  "kind": "self"
+                },
+                "attribute": "maximumHealth",
+                "operation": "add",
+                "amount": 2
+              }
+            ]
+          },
+          "condition": {
+            "kind": "cardMatches",
+            "subject": "replaced",
+            "filter": {
+              "tag": "militia"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-GUA-SPE-004",
+      "source": "core",
+      "profession": "guardian",
+      "kind": "spell",
+      "cost": 2,
+      "nameLocalizationKey": "card.EOTA-DAWN-GUA-SPE-004.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-GUA-SPE-004.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-GUA-SPE-004.png",
+      "speed": "fast",
+      "targetScope": "lane",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "forEach",
+            "target": {
+              "kind": "friendlyMinions"
+            },
+            "body": {
+              "kind": "ifElse",
+              "condition": {
+                "kind": "compare",
+                "left": "target.health",
+                "operator": "less",
+                "right": "target.maxHealth"
+              },
+              "then": {
+                "kind": "sequence",
+                "steps": [
+                  {
+                    "kind": "return",
+                    "target": {
+                      "kind": "targets"
+                    }
+                  },
+                  {
+                    "kind": "ifElse",
+                    "condition": {
+                      "kind": "compare",
+                      "left": "previous.affectedCount",
+                      "operator": "greaterOrEqual",
+                      "right": 1
+                    },
+                    "then": {
+                      "kind": "forEach",
+                      "target": {
+                        "kind": "friendlyMinions",
+                        "scope": "adjacent"
+                      },
+                      "body": {
+                        "kind": "ifElse",
+                        "condition": {
+                          "kind": "hasKeyword",
+                          "target": {
+                            "kind": "targets"
+                          },
+                          "keyword": "guard"
+                        },
+                        "then": {
+                          "kind": "modifyNumber",
+                          "target": {
+                            "kind": "targets"
+                          },
+                          "attribute": "attack",
+                          "operation": "add",
+                          "amount": 1,
+                          "duration": 1
+                        }
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-GUA-SPE-006",
+      "source": "core",
+      "profession": "guardian",
+      "kind": "spell",
+      "cost": 2,
+      "nameLocalizationKey": "card.EOTA-DAWN-GUA-SPE-006.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-GUA-SPE-006.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-GUA-SPE-006.png",
+      "speed": "slow",
+      "targetScope": "lane",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "ifElse",
+            "condition": {
+              "kind": "compare",
+              "left": "lane.militiaDied",
+              "operator": "greaterOrEqual",
+              "right": 1
+            },
+            "then": {
+              "kind": "parallel",
+              "children": [
+                {
+                  "kind": "damage",
+                  "target": {
+                    "kind": "enemyMinions"
+                  },
+                  "amount": 4
+                },
+                {
+                  "kind": "draw",
+                  "target": {
+                    "kind": "friendlyHero"
+                  },
+                  "count": 1
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-CORE-HUN-MIN-020",
+      "source": "core",
+      "profession": "hunter",
+      "kind": "minion",
+      "cost": 5,
+      "nameLocalizationKey": "card.EOTA-CORE-HUN-MIN-020.name",
+      "descriptionLocalizationKey": "card.EOTA-CORE-HUN-MIN-020.description",
+      "texturePath": "pack://dawn/Art/EOTA-CORE-HUN-MIN-020.png",
+      "effects": [
+        {
+          "id": "selfEntered",
+          "trigger": {
+            "kind": "selfEntered"
+          },
+          "body": {
+            "kind": "forEach",
+            "target": {
+              "kind": "enemyMinions"
+            },
+            "body": {
+              "kind": "ifElse",
+              "condition": {
+                "kind": "compare",
+                "left": "target.health",
+                "operator": "lessOrEqual",
+                "right": 3
+              },
+              "then": {
+                "kind": "kill",
+                "target": {
+                  "kind": "targets"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "attack": 4,
+      "health": 4,
+      "keywords": [
+        "pursuit"
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-CORE-HUN-SPL-008",
+      "source": "core",
+      "profession": "hunter",
+      "kind": "spell",
+      "cost": 3,
+      "nameLocalizationKey": "card.EOTA-CORE-HUN-SPL-008.name",
+      "descriptionLocalizationKey": "card.EOTA-CORE-HUN-SPL-008.description",
+      "texturePath": "pack://dawn/Art/EOTA-CORE-HUN-SPL-008.png",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "parallel",
+            "children": [
+              {
+                "kind": "draw",
+                "target": {
+                  "kind": "friendlyHero"
+                },
+                "count": 1
+              },
+              {
+                "kind": "grantEffect",
+                "target": {
+                  "kind": "friendlyHero"
+                },
+                "effect": {
+                  "id": "enemyDied",
+                  "trigger": {
+                    "kind": "enemyDied",
+                    "subjectType": "minion",
+                    "scope": "all"
+                  },
+                  "body": {
+                    "kind": "draw",
+                    "target": {
+                      "kind": "friendlyHero"
+                    },
+                    "count": 1
+                  }
+                },
+                "duration": 1
+              }
+            ]
+          }
+        }
+      ],
+      "speed": "fast",
+      "targetScope": "global"
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-HUN-MIN-001",
+      "source": "core",
+      "profession": "hunter",
+      "kind": "minion",
+      "cost": 2,
+      "nameLocalizationKey": "card.EOTA-DAWN-HUN-MIN-001.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-HUN-MIN-001.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-HUN-MIN-001.png",
+      "attack": 2,
+      "health": 3,
+      "keywords": [],
+      "tags": [
+        "beast"
+      ],
+      "effects": [
+        {
+          "id": "selfEntered",
+          "trigger": {
+            "kind": "selfEntered"
+          },
+          "body": {
+            "kind": "addKeyword",
+            "target": {
+              "kind": "self"
+            },
+            "keyword": "firstStrike",
+            "duration": 1
+          },
+          "condition": {
+            "kind": "compare",
+            "left": "lane.enemyWounded",
+            "operator": "greaterOrEqual",
+            "right": 1
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-HUN-MIN-004",
+      "source": "core",
+      "profession": "hunter",
+      "kind": "minion",
+      "cost": 3,
+      "nameLocalizationKey": "card.EOTA-DAWN-HUN-MIN-004.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-HUN-MIN-004.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-HUN-MIN-004.png",
+      "attack": 3,
+      "health": 4,
+      "keywords": [],
+      "tags": [
+        "beast"
+      ],
+      "effects": [
+        {
+          "id": "friendlyTrapTriggered",
+          "trigger": {
+            "kind": "friendlyTrapTriggered"
+          },
+          "body": {
+            "kind": "draw",
+            "target": {
+              "kind": "friendlyHero"
+            },
+            "count": 1,
+            "filter": {
+              "kind": "field"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-HUN-MIN-005",
+      "source": "core",
+      "profession": "hunter",
+      "kind": "minion",
+      "cost": 5,
+      "nameLocalizationKey": "card.EOTA-DAWN-HUN-MIN-005.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-HUN-MIN-005.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-HUN-MIN-005.png",
+      "attack": 5,
+      "health": 6,
+      "keywords": [
+        {
+          "kind": "slow",
+          "turns": 1
+        }
+      ],
+      "tags": [
+        "beast"
+      ],
+      "effects": [
+        {
+          "id": "friendlyTrapTriggered",
+          "trigger": {
+            "kind": "friendlyTrapTriggered"
+          },
+          "body": {
+            "kind": "removeKeyword",
+            "target": {
+              "kind": "self"
+            },
+            "keyword": "slow"
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-HUN-SPE-002",
+      "source": "core",
+      "profession": "hunter",
+      "kind": "spell",
+      "cost": 1,
+      "nameLocalizationKey": "card.EOTA-DAWN-HUN-SPE-002.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-HUN-SPE-002.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-HUN-SPE-002.png",
+      "speed": "fast",
+      "targetScope": "lane",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "ifElse",
+            "condition": {
+              "kind": "all",
+              "children": [
+                {
+                  "kind": "exists",
+                  "target": {
+                    "kind": "friendlyMinions",
+                    "filter": {
+                      "tag": "beast"
+                    }
+                  }
+                },
+                {
+                  "kind": "compare",
+                  "left": "lane.enemyWounded",
+                  "operator": "greaterOrEqual",
+                  "right": 1
+                }
+              ]
+            },
+            "then": {
+              "kind": "grantEffect",
+              "target": {
+                "kind": "enemyMinions"
+              },
+              "effect": {
+                "id": "selfDied",
+                "trigger": {
+                  "kind": "selfDied"
+                },
+                "body": {
+                  "kind": "damage",
+                  "target": {
+                    "kind": "friendlyHero"
+                  },
+                  "amount": 2
+                }
+              },
+              "duration": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-HUN-SPE-003",
+      "source": "core",
+      "profession": "hunter",
+      "kind": "spell",
+      "cost": 1,
+      "nameLocalizationKey": "card.EOTA-DAWN-HUN-SPE-003.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-HUN-SPE-003.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-HUN-SPE-003.png",
+      "speed": "fast",
+      "targetScope": "lane",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "parallel",
+            "children": [
+              {
+                "kind": "addKeyword",
+                "target": {
+                  "kind": "friendlyMinions",
+                  "filter": {
+                    "tag": "beast"
+                  }
+                },
+                "keyword": "firstStrike",
+                "duration": 1
+              },
+              {
+                "kind": "ifElse",
+                "condition": {
+                  "kind": "not",
+                  "condition": {
+                    "kind": "all",
+                    "children": [
+                      {
+                        "kind": "not",
+                        "condition": {
+                          "kind": "exists",
+                          "target": {
+                            "kind": "friendlyFields",
+                            "filter": {
+                              "tag": "trap"
+                            }
+                          }
+                        }
+                      },
+                      {
+                        "kind": "not",
+                        "condition": {
+                          "kind": "compare",
+                          "left": "lane.trapThisTurn",
+                          "operator": "greaterOrEqual",
+                          "right": 1
+                        }
+                      }
+                    ]
+                  }
+                },
+                "then": {
+                  "kind": "modifyNumber",
+                  "target": {
+                    "kind": "friendlyMinions",
+                    "filter": {
+                      "tag": "beast"
+                    }
+                  },
+                  "attribute": "attack",
+                  "operation": "add",
+                  "amount": 2,
+                  "duration": 1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-HUN-SPE-006",
+      "source": "core",
+      "profession": "hunter",
+      "kind": "spell",
+      "cost": 1,
+      "nameLocalizationKey": "card.EOTA-DAWN-HUN-SPE-006.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-HUN-SPE-006.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-HUN-SPE-006.png",
+      "speed": "slow",
+      "targetScope": "lane",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "ifElse",
+            "condition": {
+              "kind": "compare",
+              "left": "lane.beastStrike",
+              "operator": "greaterOrEqual",
+              "right": 1
+            },
+            "then": {
+              "kind": "draw",
+              "target": {
+                "kind": "friendlyHero"
+              },
+              "count": 1
+            },
+            "else": {
+              "kind": "generate",
+              "target": {
+                "kind": "friendlyHero"
+              },
+              "prototype": "EOTA-TOKEN-HUN-SPL-001",
+              "count": 1
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-CORE-NEU-MIN-010",
+      "source": "core",
+      "profession": "neutral",
+      "kind": "minion",
+      "cost": 4,
+      "nameLocalizationKey": "card.EOTA-CORE-NEU-MIN-010.name",
+      "descriptionLocalizationKey": "card.EOTA-CORE-NEU-MIN-010.description",
+      "texturePath": "pack://dawn/Art/EOTA-CORE-NEU-MIN-010.png",
+      "effects": [
+        {
+          "id": "selfEntered",
+          "trigger": {
+            "kind": "selfEntered"
+          },
+          "body": {
+            "kind": "modifyNumber",
+            "target": {
+              "kind": "enemyFields"
+            },
+            "attribute": "fieldEnergy",
+            "operation": "add",
+            "amount": -2
+          }
+        }
+      ],
+      "attack": 3,
+      "health": 4
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-CORE-NEU-MIN-012",
+      "source": "core",
+      "profession": "neutral",
+      "kind": "minion",
+      "cost": 3,
+      "nameLocalizationKey": "card.EOTA-CORE-NEU-MIN-012.name",
+      "descriptionLocalizationKey": "card.EOTA-CORE-NEU-MIN-012.description",
+      "texturePath": "pack://dawn/Art/EOTA-CORE-NEU-MIN-012.png",
+      "effects": [
+        {
+          "id": "selfEntered",
+          "trigger": {
+            "kind": "selfEntered"
+          },
+          "body": {
+            "kind": "modifyNumber",
+            "target": {
+              "kind": "enemyLanes"
+            },
+            "amount": -1,
+            "attribute": "etherActivation",
+            "operation": "add"
+          }
+        }
+      ],
+      "attack": 3,
+      "health": 3
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-NEU-FIE-001",
+      "source": "core",
+      "profession": "neutral",
+      "kind": "field",
+      "cost": 2,
+      "nameLocalizationKey": "card.EOTA-DAWN-NEU-FIE-001.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-NEU-FIE-001.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-NEU-FIE-001.png",
+      "lifetime": {
+        "kind": "finite",
+        "energy": 3
+      },
+      "effects": [
+        {
+          "id": "turnEnd",
+          "trigger": {
+            "kind": "turnEnd"
+          },
+          "body": {
+            "kind": "heal",
+            "target": {
+              "kind": "allMinions"
+            },
+            "amount": 2
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-NEU-MIN-002",
+      "source": "core",
+      "profession": "neutral",
+      "kind": "minion",
+      "cost": 4,
+      "nameLocalizationKey": "card.EOTA-DAWN-NEU-MIN-002.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-NEU-MIN-002.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-NEU-MIN-002.png",
+      "attack": 3,
+      "health": 4,
+      "effects": [
+        {
+          "id": "minionCombat",
+          "trigger": {
+            "kind": "minionCombat"
+          },
+          "body": {
+            "kind": "modifyNumber",
+            "target": {
+              "kind": "self"
+            },
+            "attribute": "attack",
+            "operation": "add",
+            "amount": 3,
+            "duration": 1
+          },
+          "condition": {
+            "kind": "hasKeyword",
+            "target": {
+              "kind": "enemyMinions"
+            },
+            "keyword": "guard"
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-NEU-SPE-001",
+      "source": "core",
+      "profession": "neutral",
+      "kind": "spell",
+      "cost": 1,
+      "nameLocalizationKey": "card.EOTA-DAWN-NEU-SPE-001.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-NEU-SPE-001.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-NEU-SPE-001.png",
+      "speed": "slow",
+      "targetScope": "lane",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "sequence",
+            "steps": [
+              {
+                "kind": "return",
+                "target": {
+                  "kind": "friendlyMinions"
+                }
+              },
+              {
+                "kind": "ifElse",
+                "condition": {
+                  "kind": "compare",
+                  "left": "previous.affectedCount",
+                  "operator": "greaterOrEqual",
+                  "right": 1
+                },
+                "then": {
+                  "kind": "draw",
+                  "target": {
+                    "kind": "friendlyHero"
+                  },
+                  "count": 1
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-CORE-SOU-FLD-007",
+      "source": "core",
+      "profession": "soulweaver",
+      "kind": "field",
+      "cost": 3,
+      "nameLocalizationKey": "card.EOTA-CORE-SOU-FLD-007.name",
+      "descriptionLocalizationKey": "card.EOTA-CORE-SOU-FLD-007.description",
+      "texturePath": "pack://dawn/Art/EOTA-CORE-SOU-FLD-007.png",
+      "lifetime": {
+        "kind": "finite",
+        "energy": 3
+      },
+      "effects": [
+        {
+          "id": "friendlyHeroHealed",
+          "trigger": {
+            "kind": "friendlyHeroHealed"
+          },
+          "body": {
+            "kind": "damage",
+            "target": {
+              "kind": "enemyMinions"
+            },
+            "amount": "event.amount"
+          }
+        },
+        {
+          "id": "selfEntered",
+          "trigger": {
+            "kind": "selfEntered"
+          },
+          "body": {
+            "kind": "heal",
+            "target": {
+              "kind": "friendlyHero"
+            },
+            "amount": 2
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-CORE-SOU-MIN-018",
+      "source": "core",
+      "profession": "soulweaver",
+      "kind": "minion",
+      "cost": 3,
+      "nameLocalizationKey": "card.EOTA-CORE-SOU-MIN-018.name",
+      "descriptionLocalizationKey": "card.EOTA-CORE-SOU-MIN-018.description",
+      "texturePath": "pack://dawn/Art/EOTA-CORE-SOU-MIN-018.png",
+      "attack": 2,
+      "health": 4,
+      "keywords": [],
+      "effects": [
+        {
+          "id": "selfHealed",
+          "trigger": {
+            "kind": "selfHealed"
+          },
+          "body": {
+            "kind": "damage",
+            "target": {
+              "kind": "enemyMinions"
+            },
+            "amount": "event.amount"
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-CORE-SOU-SPL-014",
+      "source": "core",
+      "profession": "soulweaver",
+      "kind": "spell",
+      "cost": 2,
+      "nameLocalizationKey": "card.EOTA-CORE-SOU-SPL-014.name",
+      "descriptionLocalizationKey": "card.EOTA-CORE-SOU-SPL-014.description",
+      "texturePath": "pack://dawn/Art/EOTA-CORE-SOU-SPL-014.png",
+      "speed": "fast",
+      "targetScope": "lane",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "retarget",
+            "target": {
+              "kind": "friendlyMinions"
+            },
+            "body": {
+              "kind": "sequence",
+              "steps": [
+                {
+                  "kind": "grantEffect",
+                  "target": {
+                    "kind": "targets"
+                  },
+                  "effect": {
+                    "id": "selfHealed",
+                    "trigger": {
+                      "kind": "selfHealed"
+                    },
+                    "body": {
+                      "kind": "modifyNumber",
+                      "target": {
+                        "kind": "self"
+                      },
+                      "attribute": "nextTurnAttack",
+                      "operation": "add",
+                      "amount": "event.amount"
+                    }
+                  },
+                  "duration": 1
+                },
+                {
+                  "kind": "heal",
+                  "target": {
+                    "kind": "targets"
+                  },
+                  "amount": 2
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-SOU-FIE-001",
+      "source": "core",
+      "profession": "soulweaver",
+      "kind": "field",
+      "cost": 1,
+      "nameLocalizationKey": "card.EOTA-DAWN-SOU-FIE-001.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-SOU-FIE-001.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-SOU-FIE-001.png",
+      "lifetime": {
+        "kind": "finite",
+        "energy": 4
+      },
+      "effects": [
+        {
+          "id": "entryStage",
+          "trigger": {
+            "kind": "entryStage"
+          },
+          "body": {
+            "kind": "summon",
+            "target": {
+              "kind": "friendlyLanes"
+            },
+            "prototype": "EOTA-TOKEN-SOU-MIN-001"
+          },
+          "condition": {
+            "kind": "all",
+            "children": [
+              {
+                "kind": "compare",
+                "left": "owner.healedLastTurn",
+                "operator": "greaterOrEqual",
+                "right": 1
+              },
+              {
+                "kind": "not",
+                "condition": {
+                  "kind": "exists",
+                  "target": {
+                    "kind": "friendlyMinions"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-SOU-MIN-002",
+      "source": "core",
+      "profession": "soulweaver",
+      "kind": "minion",
+      "cost": 3,
+      "nameLocalizationKey": "card.EOTA-DAWN-SOU-MIN-002.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-SOU-MIN-002.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-SOU-MIN-002.png",
+      "attack": 3,
+      "health": 4,
+      "keywords": [
+        "guard"
+      ],
+      "tags": [
+        "undead"
+      ],
+      "effects": [
+        {
+          "id": "entryStage",
+          "trigger": {
+            "kind": "entryStage"
+          },
+          "body": {
+            "kind": "parallel",
+            "children": [
+              {
+                "kind": "removeKeyword",
+                "target": {
+                  "kind": "self"
+                },
+                "keyword": "guard",
+                "duration": 1
+              },
+              {
+                "kind": "addKeyword",
+                "target": {
+                  "kind": "self"
+                },
+                "keyword": "swift",
+                "duration": 1
+              }
+            ]
+          },
+          "condition": {
+            "kind": "compare",
+            "left": "owner.healedLastTurn",
+            "operator": "greaterOrEqual",
+            "right": 1
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-SOU-MIN-003",
+      "source": "core",
+      "profession": "soulweaver",
+      "kind": "minion",
+      "cost": 3,
+      "nameLocalizationKey": "card.EOTA-DAWN-SOU-MIN-003.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-SOU-MIN-003.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-SOU-MIN-003.png",
+      "attack": 3,
+      "health": 4,
+      "keywords": [],
+      "effects": [
+        {
+          "id": "selfEntered",
+          "trigger": {
+            "kind": "selfEntered"
+          },
+          "body": {
+            "kind": "heal",
+            "target": {
+              "kind": "friendlyHero"
+            },
+            "amount": 4
+          },
+          "condition": {
+            "kind": "compare",
+            "left": "owner.healedLastTurn",
+            "operator": "greaterOrEqual",
+            "right": 1
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-SOU-MIN-005",
+      "source": "core",
+      "profession": "soulweaver",
+      "kind": "minion",
+      "cost": 4,
+      "nameLocalizationKey": "card.EOTA-DAWN-SOU-MIN-005.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-SOU-MIN-005.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-SOU-MIN-005.png",
+      "attack": 3,
+      "health": 4,
+      "keywords": [],
+      "effects": [
+        {
+          "id": "selfEntered",
+          "trigger": {
+            "kind": "selfEntered"
+          },
+          "body": {
+            "kind": "draw",
+            "target": {
+              "kind": "friendlyHero"
+            },
+            "count": 1,
+            "filter": {
+              "tag": "undead"
+            }
+          },
+          "condition": {
+            "kind": "compare",
+            "left": "lane.minionDiedLastTurn",
+            "operator": "greaterOrEqual",
+            "right": 1
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-DAWN-SOU-SPE-004",
+      "source": "core",
+      "profession": "soulweaver",
+      "kind": "spell",
+      "cost": 1,
+      "nameLocalizationKey": "card.EOTA-DAWN-SOU-SPE-004.name",
+      "descriptionLocalizationKey": "card.EOTA-DAWN-SOU-SPE-004.description",
+      "texturePath": "pack://dawn/Art/EOTA-DAWN-SOU-SPE-004.png",
+      "speed": "fast",
+      "targetScope": "lane",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "grantEffect",
+            "target": {
+              "kind": "friendlyMinions"
+            },
+            "effect": {
+              "id": "selfDied",
+              "trigger": {
+                "kind": "selfDied"
+              },
+              "body": {
+                "kind": "damage",
+                "target": {
+                  "kind": "enemyHero"
+                },
+                "amount": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-TOKEN-ARC-MIN-001",
+      "source": "token",
+      "profession": "arcanist",
+      "kind": "minion",
+      "cost": 1,
+      "nameLocalizationKey": "card.EOTA-TOKEN-ARC-MIN-001.name",
+      "descriptionLocalizationKey": "card.EOTA-TOKEN-ARC-MIN-001.description",
+      "texturePath": "pack://dawn/Art/EOTA-TOKEN-ARC-MIN-001.png",
+      "effects": [],
+      "attack": 1,
+      "health": 4,
+      "keywords": [
+        "guard"
+      ],
+      "tags": [
+        "bloodCrystal"
+      ]
+    },
+    {
+      "schemaVersion": "eota.card/v2",
+      "id": "EOTA-TOKEN-ARC-SPL-001",
+      "source": "token",
+      "profession": "arcanist",
+      "kind": "spell",
+      "cost": 0,
+      "nameLocalizationKey": "card.EOTA-TOKEN-ARC-SPL-001.name",
+      "descriptionLocalizationKey": "card.EOTA-TOKEN-ARC-SPL-001.description",
+      "texturePath": "pack://dawn/Art/EOTA-TOKEN-ARC-MIN-001.png",
+      "effects": [
+        {
+          "id": "selfSpellCast",
+          "trigger": {
+            "kind": "selfSpellCast"
+          },
+          "body": {
+            "kind": "parallel",
+            "children": [
+              {
+                "kind": "modifyNumber",
+                "target": {
+                  "kind": "friendlyLanes"
+                },
+                "attribute": "etherActivation",
+                "operation": "atLeast",
+                "amount": 1
+              },
+              {
+                "kind": "preventEtherDecay",
+                "target": {
+                  "kind": "friendlyLanes"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "speed": "slow",
+      "targetScope": "lane"
+    }
+  ],
+  "texts": {
+    "card.EOTA-DAWN-ARC-FIE-001.description": "\u6BCF\u56DE\u5408\u5165\u573A\u9636\u6BB5\u5F00\u59CB\u65F6\uFF0C\u82E5\u4E0A\u56DE\u5408\u4E3B\u52A8\u6E05\u7A7A\u8FC7\u672C\u8DEF\u5DF1\u65B9\u4EE5\u592A\uFF0C\u5C061\u5F20\u4F59\u70EC\u7ED3\u6676\uFF080\u8D39\u6162\u901F\u6CD5\u672F\uFF0C\u672C\u8DEF\u5DF1\u65B9\u4EE5\u592A\u6D3B\u53161\u5E76\u9632\u6B62\u4E0B\u4E00\u6B21\u81EA\u7136\u8870\u51CF\uFF09\u52A0\u5165\u624B\u724C\u3002",
+    "card.EOTA-CORE-SOU-SPL-014.name": "\u9006\u8F6C\u7977\u8A00",
+    "card.EOTA-CORE-GUA-MIN-016.description": "\u6E38\u51FB\uFF0C\u5B88\u5907\uFF0C\u53EF\u66FF\u6362\u3002",
+    "card.EOTA-DAWN-ART-SPE-005.name": "\u65C1\u8DEF\u4F9B\u7535",
+    "card.EOTA-CORE-GUA-SPL-013.name": "\u6574\u8BAD\u961F\u4F0D",
+    "card.EOTA-DAWN-ARC-MIN-002.name": "\u4F59\u706B\u5851\u5F62\u5E08",
+    "card.EOTA-CORE-GUA-SPL-013.description": "\u6162\u901F\u6CD5\u672F\u3002\u624B\u724C\u4E2D\u7684\u6240\u6709\u53EF\u66FF\u6362\u968F\u4ECE\u83B7\u5F97\u002B1/\u002B1\uFF0C\u5931\u53BB\u53EF\u66FF\u6362\u3002",
+    "card.EOTA-DAWN-ART-SPE-005.description": "\u5FEB\u901F\u6CD5\u672F\u3002\u672C\u8DEF\u53CB\u65B9\u673A\u68B0\u672C\u56DE\u5408\u7684\u5145\u80FD\u9700\u6C42\u53D8\u4E3A0\u3002\u62BD1\u5F20\u724C\u3002",
+    "card.EOTA-DAWN-NEU-MIN-002.description": "\u4E0E\u968F\u4ECE\u6218\u6597\u65F6\uFF0C\u82E5\u672C\u8DEF\u654C\u65B9\u968F\u4ECE\u5177\u6709\u5B88\u5907\uFF0C\u672C\u56DE\u5408\u83B7\u5F97\u002B3\u653B\u51FB\u529B\u3002",
+    "card.EOTA-TOKEN-ARC-SPL-001.name": "\u4F59\u70EC\u7ED3\u6676",
+    "card.EOTA-DAWN-HUN-SPE-003.description": "\u5FEB\u901F\u6CD5\u672F\u3002\u672C\u8DEF\u53CB\u65B9\u91CE\u517D\u672C\u56DE\u5408\u83B7\u5F97\u5148\u653B\u3002\u82E5\u672C\u8DEF\u6709\u5DF1\u65B9\u9677\u9631\uFF0C\u6216\u672C\u56DE\u5408\u672C\u8DEF\u89E6\u53D1\u8FC7\u5DF1\u65B9\u9677\u9631\uFF0C\u8BE5\u91CE\u517D\u672C\u56DE\u5408\u8FD8\u83B7\u5F97\u002B2\u653B\u51FB\u529B\u3002",
+    "card.EOTA-CORE-ART-SPL-002.name": "\u8003\u53E4\u5F0F\u7814\u53D1",
+    "card.EOTA-DAWN-SOU-SPE-004.description": "\u5FEB\u901F\u6CD5\u672F\u3002\u4F7F\u672C\u8DEF\u53CB\u65B9\u968F\u4ECE\u83B7\u5F97\u201C\u6B7B\u4EA1\u65F6\uFF0C\u5BF9\u654C\u65B9\u82F1\u96C4\u9020\u62102\u70B9\u4F24\u5BB3\u201D\u3002",
+    "card.EOTA-DAWN-GUA-MIN-001.name": "\u5DF7\u53E3\u503C\u591C\u4EBA",
+    "card.EOTA-CORE-HUN-MIN-020.name": "\u8352\u91CE\u5904\u5211\u8005",
+    "card.EOTA-DAWN-ARC-MIN-002.description": "\u5165\u573A\u65F6\uFF0C\u82E5\u4E0A\u56DE\u5408\u4E3B\u52A8\u6E05\u7A7A\u8FC7\u672C\u8DEF\u5DF1\u65B9\u4EE5\u592A\uFF0C\u83B7\u5F97\u5148\u653B\u3002",
+    "card.EOTA-CORE-SOU-MIN-018.description": "\u81EA\u8EAB\u53D7\u5230\u6CBB\u7597\u65F6\uFF0C\u5BF9\u672C\u8DEF\u654C\u65B9\u968F\u4ECE\u9020\u6210\u7B49\u540C\u4E8E\u5B9E\u9645\u6062\u590D\u91CF\u7684\u4F24\u5BB3\u3002",
+    "card.EOTA-DAWN-HUN-MIN-005.description": "\u8FDF\u7F131\u3002\u672C\u8DEF\u5DF1\u65B9\u9677\u9631\u89E6\u53D1\u65F6\uFF0C\u79FB\u9664\u81EA\u8EAB\u8FDF\u7F13\u3002",
+    "card.EOTA-DAWN-GUA-MIN-003.name": "\u63A5\u54E8\u706B\u67AA\u624B",
+    "card.EOTA-DAWN-GUA-SPE-006.description": "\u6162\u901F\u6CD5\u672F\u3002\u82E5\u672C\u56DE\u5408\u6218\u6597\u9636\u6BB5\u6709\u53CB\u65B9\u6C11\u5175\u5728\u672C\u8DEF\u6B7B\u4EA1\uFF0C\u5BF9\u672C\u8DEF\u654C\u65B9\u968F\u4ECE\u9020\u62104\u70B9\u4F24\u5BB3\uFF0C\u5E76\u62BD1\u5F20\u724C\u3002",
+    "card.EOTA-CORE-HUN-MIN-020.description": "\u8FFD\u730E\u3002\u5165\u573A\u65F6\uFF0C\u6D88\u706D\u672C\u8DEF\u5F53\u524D\u751F\u547D\u4E0D\u9AD8\u4E8E3\u7684\u654C\u65B9\u968F\u4ECE\u3002",
+    "card.EOTA-DAWN-HUN-SPE-002.description": "\u5FEB\u901F\u6CD5\u672F\u3002\u82E5\u672C\u8DEF\u6709\u53CB\u65B9\u91CE\u517D\u548C\u53D7\u4F24\u7684\u654C\u65B9\u968F\u4ECE\uFF0C\u4F7F\u8BE5\u654C\u65B9\u968F\u4ECE\u672C\u56DE\u5408\u83B7\u5F97\u201C\u6B7B\u4EA1\u65F6\uFF0C\u5BF9\u5DF1\u65B9\u82F1\u96C4\u9020\u62102\u70B9\u4F24\u5BB3\u201D\u3002",
+    "card.EOTA-CORE-ART-SPL-002.description": "\u6162\u901F\u6CD5\u672F\u3002\u573A\u4E0A\u548C\u624B\u724C\u4E2D\u7684\u6240\u6709\u53CB\u65B9\u673A\u68B0\u83B7\u5F97\u002B1/\u002B1\u3002",
+    "card.EOTA-DAWN-ARC-MIN-006.description": "\u5165\u573A\u65F6\uFF0C\u82E5\u672C\u8DEF\u5DF1\u65B9\u4EE5\u592A\u81F3\u5C11\u67091\u7EA7\uFF0C\u6E05\u7A7A\u672C\u8DEF\u5DF1\u65B9\u4EE5\u592A\u5E76\u5BF9\u672C\u8DEF\u654C\u65B9\u968F\u4ECE\u9020\u62103\u70B9\u4F24\u5BB3\u3002",
+    "card.EOTA-DAWN-ARC-FIE-004.description": "\u6218\u6597\u9636\u6BB5\u5F00\u59CB\u65F6\uFF0C\u82E5\u4E0A\u56DE\u5408\u4E3B\u52A8\u6E05\u7A7A\u8FC7\u672C\u8DEF\u5DF1\u65B9\u4EE5\u592A\uFF0C\u672C\u8DEF\u53CB\u65B9\u968F\u4ECE\u672C\u56DE\u5408\u53D7\u5230\u7684\u4F24\u5BB3\u51CF\u5C112\u70B9\u3002",
+    "card.EOTA-DAWN-HUN-SPE-006.description": "\u6162\u901F\u6CD5\u672F\u3002\u82E5\u672C\u56DE\u5408\u672C\u8DEF\u7684\u53CB\u65B9\u91CE\u517D\u5BF9\u654C\u65B9\u82F1\u96C4\u9020\u6210\u8FC7\u6218\u6597\u4F24\u5BB3\uFF0C\u62BD1\u5F20\u724C\u3002\u5426\u5219\uFF0C\u5C061\u5F20\u9A6F\u517D\u53E3\u54E8\uFF081\u8D39\u5FEB\u901F\u6CD5\u672F\uFF0C\u672C\u8DEF\u53CB\u65B9\u91CE\u517D\u83B7\u5F97\u002B1\u751F\u547D\uFF0C\u672C\u56DE\u5408\u83B7\u5F97\u6E38\u51FB\uFF09\u52A0\u5165\u624B\u724C\u3002",
+    "card.EOTA-DAWN-SOU-MIN-002.description": "\u5B88\u5907\u3002\u6BCF\u56DE\u5408\u5165\u573A\u9636\u6BB5\u5F00\u59CB\u65F6\uFF0C\u82E5\u4E0A\u56DE\u5408\u5DF1\u65B9\u82F1\u96C4\u53D7\u5230\u8FC7\u6CBB\u7597\uFF0C\u672C\u56DE\u5408\u5931\u53BB\u5B88\u5907\u5E76\u83B7\u5F97\u8FC5\u6377\u3002",
+    "card.EOTA-CORE-SOU-MIN-018.name": "\u6BD2\u8A93\u75C5\u60A3",
+    "card.EOTA-DAWN-HUN-MIN-005.name": "\u5CED\u58C1\u4F0F\u517D",
+    "card.EOTA-DAWN-ARC-SPE-003.name": "\u4F59\u70EC\u6E21\u53E3",
+    "card.EOTA-DAWN-ART-MIN-004.description": "\u5165\u573A\u65F6\uFF0C\u82E5\u300C\u7EDF\u4E00\u5E95\u76D8\u300D\u548C\u300C\u6539\u826F\u4F20\u52A8\u300D\u5747\u5DF2\u751F\u6548\uFF0C\u672C\u56DE\u5408\u83B7\u5F97\u8FC5\u6377\u3002",
+    "card.EOTA-DAWN-SOU-MIN-002.name": "\u8A93\u7EA6\u770B\u5B88",
+    "card.EOTA-DAWN-SOU-MIN-005.name": "\u6E21\u4EA1\u4EBA",
+    "card.EOTA-DAWN-ARC-SPE-005.name": "\u8D64\u6676\u8A93\u7EA6",
+    "card.EOTA-DAWN-GUA-SPE-004.name": "\u536B\u961F\u8F6E\u4F11",
+    "card.EOTA-DAWN-GUA-MIN-003.description": "\u66FF\u6362\u5165\u573A\u65F6\uFF0C\u5BF9\u672C\u8DEF\u654C\u65B9\u968F\u4ECE\u9020\u62103\u70B9\u4F24\u5BB3\u3002",
+    "card.EOTA-DAWN-GUA-MIN-005.description": "\u66FF\u6362\u5165\u573A\u65F6\uFF0C\u82E5\u88AB\u66FF\u6362\u7684\u662F\u6C11\u5175\uFF0C\u83B7\u5F97\u002B2/\u002B2\u3002",
+    "tag.dawn.beast": "\u91CE\u517D",
+    "tag.dawn.firearm": "\u706B\u5668\u8425",
+    "card.EOTA-CORE-NEU-MIN-012.name": "\u4EE5\u592A\u7A3D\u67E5\u5458",
+    "card.EOTA-TOKEN-ARC-SPL-001.description": "\u6162\u901F\u6CD5\u672F\u3002\u672C\u8DEF\u5DF1\u65B9\u4EE5\u592A\u6D3B\u53161\uFF0C\u5E76\u9632\u6B62\u4E0B\u4E00\u6B21\u81EA\u7136\u8870\u51CF\u3002",
+    "card.EOTA-DAWN-HUN-MIN-001.description": "\u5165\u573A\u65F6\uFF0C\u82E5\u672C\u8DEF\u6709\u53D7\u4F24\u7684\u654C\u65B9\u968F\u4ECE\uFF0C\u672C\u56DE\u5408\u83B7\u5F97\u5148\u653B\u3002",
+    "card.EOTA-CORE-HUN-SPL-008.name": "\u6536\u96C6\u6218\u5229\u54C1",
+    "card.EOTA-DAWN-GUA-MIN-001.description": "\u53EF\u66FF\u6362\u3002\u5165\u573A\u65F6\uFF0C\u5C061\u5F20\u6C11\u5175\uFF081\u8D39\uFF0C1/1\uFF0C\u53EF\u66FF\u6362\uFF09\u52A0\u5165\u624B\u724C\u3002",
+    "card.EOTA-DAWN-GUA-SPE-006.name": "\u8857\u5792\u53CD\u51FB",
+    "card.EOTA-TOKEN-ARC-MIN-001.name": "\u8840\u6676\u5B88\u536B",
+    "card.EOTA-CORE-ARC-MIN-011.name": "\u4F59\u70EC\u5F15\u8DEF\u4EBA",
+    "card.EOTA-CORE-ARC-FLD-010.name": "\u8840\u6676\u5B75\u5316\u573A",
+    "card.EOTA-CORE-NEU-MIN-010.name": "\u7834\u9635\u96C7\u5458",
+    "card.EOTA-DAWN-SOU-MIN-003.name": "\u5B88\u706F\u4EBA",
+    "card.EOTA-DAWN-NEU-FIE-001.description": "\u56DE\u5408\u7ED3\u675F\u65F6\uFF0C\u4E3A\u672C\u8DEF\u53CC\u65B9\u968F\u4ECE\u5404\u6062\u590D2\u70B9\u751F\u547D\u3002",
+    "card.EOTA-DAWN-GUA-MIN-005.name": "\u6C11\u5175\u8054\u961F",
+    "card.EOTA-DAWN-ART-SPE-006.description": "\u6162\u901F\u6CD5\u672F\u3002\u82E5\u672C\u56DE\u5408\u6709\u53CB\u65B9\u673A\u68B0\u6B7B\u4EA1\uFF0C\u5C061\u5F20\u5907\u7528\u96F6\u4EF6\uFF081\u8D39\u5FEB\u901F\u6CD5\u672F\uFF0C\u4E3A\u672C\u8DEF\u53CB\u65B9\u673A\u68B0\u6062\u590D2\u70B9\u751F\u547D\uFF0C\u5E76\u4F7F\u5176\u672C\u56DE\u5408\u83B7\u5F97\u002B1\u653B\u51FB\u529B\uFF09\u52A0\u5165\u624B\u724C\uFF0C\u4E0B\u56DE\u5408\u83B7\u5F972\u70B9\u4E34\u65F6\u8D39\u7528\u3002",
+    "tag.dawn.undead": "\u4EA1\u7075",
+    "card.EOTA-CORE-HUN-SPL-008.description": "\u5FEB\u901F\u6CD5\u672F\u3002\u62BD1\u5F20\u724C\u3002\u672C\u56DE\u5408\u5185\uFF0C\u6B64\u540E\u6BCF\u67091\u4E2A\u654C\u65B9\u968F\u4ECE\u6B7B\u4EA1\uFF0C\u518D\u62BD1\u5F20\u724C\u3002",
+    "card.EOTA-DAWN-ART-MIN-003.description": "\u5165\u573A\u65F6\uFF0C\u82E5\u300C\u7EDF\u4E00\u5E95\u76D8\u300D\u6216\u300C\u6539\u826F\u4F20\u52A8\u300D\u5DF2\u751F\u6548\uFF0C\u4E0B\u56DE\u5408\u83B7\u5F971\u70B9\u4E34\u65F6\u8D39\u7528\u3002",
+    "card.EOTA-DAWN-ARC-FIE-001.name": "\u5F52\u70EC\u706F",
+    "card.EOTA-CORE-ARC-MIN-011.description": "\u6B7B\u4EA1\u65F6\uFF0C\u5C061\u5F20\u4F59\u70EC\u7ED3\u6676\uFF080\u8D39\u6162\u901F\u6CD5\u672F\uFF0C\u672C\u8DEF\u5DF1\u65B9\u4EE5\u592A\u6D3B\u53161\u5E76\u9632\u6B62\u4E0B\u4E00\u6B21\u81EA\u7136\u8870\u51CF\uFF09\u52A0\u5165\u624B\u724C\u3002",
+    "card.EOTA-DAWN-HUN-MIN-001.name": "\u5FAA\u8840\u730E\u72AC",
+    "card.EOTA-DAWN-ART-MIN-003.name": "\u6837\u673A\u9A8C\u6536\u5458",
+    "card.EOTA-DAWN-ART-SPE-002.name": "\u6539\u826F\u4F20\u52A8",
+    "card.EOTA-CORE-ART-SPL-010.description": "\u6162\u901F\u6CD5\u672F\u3002\u62BD1\u5F20\u673A\u68B0\u968F\u4ECE\u724C\uFF0C\u4F7F\u5176\u83B7\u5F97\u002B1/\u002B1\u3002\u82E5\u300C\u7EDF\u4E00\u5E95\u76D8\u300D\u6216\u300C\u6539\u826F\u4F20\u52A8\u300D\u5DF2\u751F\u6548\uFF0C\u6539\u4E3A\u4F7F\u8FD9\u5F20\u724C\u7684\u8D39\u7528\u51CF\u5C111\u70B9\u3002",
+    "card.EOTA-DAWN-SOU-MIN-003.description": "\u5165\u573A\u65F6\uFF0C\u82E5\u4E0A\u56DE\u5408\u5DF1\u65B9\u82F1\u96C4\u53D7\u5230\u8FC7\u6CBB\u7597\uFF0C\u4E3A\u5DF1\u65B9\u82F1\u96C4\u6062\u590D4\u70B9\u751F\u547D\u3002",
+    "card.EOTA-DAWN-HUN-SPE-006.name": "\u63A2\u8DEF\u77ED\u54E8",
+    "card.EOTA-CORE-ARC-FLD-010.description": "\u6BCF\u56DE\u5408\u5165\u573A\u9636\u6BB5\u5F00\u59CB\u65F6\uFF0C\u82E5\u4E0A\u56DE\u5408\u4E3B\u52A8\u6E05\u7A7A\u8FC7\u672C\u8DEF\u5DF1\u65B9\u4EE5\u592A\uFF0C\u672C\u8DEF\u53CB\u65B9\u8840\u6676\u5B88\u536B\u672C\u56DE\u5408\u83B7\u5F97\u002B3\u653B\u51FB\u529B\u5E76\u5931\u53BB\u5B88\u5907\u3002\u56DE\u5408\u7ED3\u675F\u65F6\uFF0C\u5728\u672C\u8DEF\u5DF1\u65B9\u7A7A\u4F4D\u53EC\u55241\u4E2A\u8840\u6676\u5B88\u536B\uFF081/4\uFF0C\u5B88\u5907\uFF09\u3002",
+    "card.EOTA-DAWN-NEU-SPE-001.name": "\u591C\u95F4\u64A4\u79BB",
+    "card.EOTA-TOKEN-ARC-MIN-001.description": "\u5B88\u5907\u3002",
+    "card.EOTA-DAWN-NEU-SPE-001.description": "\u6162\u901F\u6CD5\u672F\u3002\u5C06\u672C\u8DEF\u53CB\u65B9\u968F\u4ECE\u79FB\u56DE\u624B\u724C\u3002\u82E5\u6210\u529F\uFF0C\u62BD1\u5F20\u724C\u3002",
+    "card.EOTA-CORE-NEU-MIN-010.description": "\u5165\u573A\u65F6\uFF0C\u672C\u8DEF\u654C\u65B9\u6709\u9650\u573A\u5730\u7684\u8010\u4E45\u51CF\u5C112\u70B9\u3002",
+    "card.EOTA-DAWN-HUN-SPE-002.name": "\u7A77\u8FFD\u4E0D\u820D",
+    "card.EOTA-DAWN-ARC-MIN-006.name": "\u5F15\u96F7\u4EBA",
+    "card.EOTA-DAWN-ARC-SPE-005.description": "\u5FEB\u901F\u6CD5\u672F\u3002\u5BF9\u5DF1\u65B9\u82F1\u96C4\u9020\u62102\u70B9\u4F24\u5BB3\uFF0C\u672C\u8DEF\u53CB\u65B9\u968F\u4ECE\u672C\u56DE\u5408\u83B7\u5F97\u002B2\u653B\u51FB\u529B\u3002\u6E05\u7A7A\u672C\u8DEF\u5DF1\u65B9\u4EE5\u592A\uFF0C\u82E5\u6E05\u7A7A\u4E86\u81F3\u5C111\u7EA7\uFF0C\u8BE5\u968F\u4ECE\u672C\u56DE\u5408\u989D\u5916\u83B7\u5F97\u002B2\u653B\u51FB\u529B\u5E76\u5931\u53BB\u5B88\u5907\u3002",
+    "card.EOTA-CORE-SOU-FLD-007.name": "\u9006\u7977\u5723\u575B",
+    "card.EOTA-DAWN-HUN-SPE-003.name": "\u4F0F\u51FB\u6307\u4EE4",
+    "card.EOTA-CORE-ART-SPL-010.name": "\u56FE\u7EB8\u5206\u6790",
+    "card.EOTA-DAWN-GUA-MIN-002.description": "\u66FF\u6362\u5165\u573A\u65F6\uFF0C\u62BD1\u5F20\u724C\u3002",
+    "card.EOTA-DAWN-ARC-SPE-003.description": "\u6162\u901F\u6CD5\u672F\u3002\u6E05\u7A7A\u672C\u8DEF\u5DF1\u65B9\u4EE5\u592A\u3002\u82E5\u6E05\u7A7A\u4E86\u81F3\u5C111\u7EA7\uFF0C\u5728\u672C\u8DEF\u5DF1\u65B9\u7A7A\u4F4D\u53EC\u55241\u4E2A\u8840\u6676\u5B88\u536B\uFF081/4\uFF0C\u5B88\u5907\uFF09\uFF0C\u5E76\u4F7F\u5176\u83B7\u5F97\u002B2\u653B\u51FB\u529B\u3002",
+    "card.EOTA-DAWN-ART-MIN-004.name": "\u8BD5\u5236\u673A\u67B6",
+    "card.EOTA-DAWN-NEU-FIE-001.name": "\u4F11\u6218\u5E10\u7BF7",
+    "card.EOTA-CORE-SOU-SPL-014.description": "\u5FEB\u901F\u6CD5\u672F\u3002\u4F7F\u672C\u8DEF\u53CB\u65B9\u968F\u4ECE\u672C\u56DE\u5408\u83B7\u5F97\u201C\u81EA\u8EAB\u53D7\u5230\u6CBB\u7597\u65F6\uFF0C\u4E0B\u56DE\u5408\u83B7\u5F97\u7B49\u540C\u4E8E\u5B9E\u9645\u6062\u590D\u91CF\u7684\u653B\u51FB\u529B\u201D\uFF0C\u7136\u540E\u4E3A\u5176\u6062\u590D2\u70B9\u751F\u547D\u3002",
+    "card.EOTA-DAWN-GUA-SPE-004.description": "\u5FEB\u901F\u6CD5\u672F\u3002\u5C06\u672C\u8DEF\u53D7\u4F24\u7684\u53CB\u65B9\u968F\u4ECE\u79FB\u56DE\u624B\u724C\u3002\u82E5\u6210\u529F\uFF0C\u76F8\u90BB\u8DEF\u7684\u53CB\u65B9\u5B88\u5907\u968F\u4ECE\u672C\u56DE\u5408\u83B7\u5F97\u002B1\u653B\u51FB\u529B\u3002",
+    "card.EOTA-CORE-GUA-MIN-016.name": "\u6218\u573A\u9003\u5175",
+    "card.EOTA-DAWN-ART-SPE-006.name": "\u62C6\u4EF6\u7ED3\u7B97",
+    "card.EOTA-DAWN-GUA-MIN-002.name": "\u63A5\u9632\u9F13\u624B",
+    "card.EOTA-DAWN-ARC-FIE-004.name": "\u971C\u955C",
+    "card.EOTA-DAWN-HUN-MIN-004.description": "\u672C\u8DEF\u5DF1\u65B9\u9677\u9631\u89E6\u53D1\u65F6\uFF0C\u62BD1\u5F20\u573A\u5730\u724C\u3002",
+    "card.EOTA-DAWN-ART-SPE-002.description": "\u6162\u901F\u6CD5\u672F\u3002\u573A\u4E0A\u6240\u6709\u53CB\u65B9\u673A\u68B0\u83B7\u5F97\u002B1\u653B\u51FB\u529B\u3002\u672C\u5C40\u6B64\u540E\uFF0C\u4F60\u4ECE\u624B\u724C\u90E8\u7F72\u7684\u673A\u68B0\u4E5F\u83B7\u5F97\u002B1\u653B\u51FB\u529B\u3002\u6B64\u6548\u679C\u53EF\u53E0\u52A0\u3002",
+    "card.EOTA-DAWN-ART-SPE-001.description": "\u6162\u901F\u6CD5\u672F\u3002\u573A\u4E0A\u6240\u6709\u53CB\u65B9\u673A\u68B0\u83B7\u5F97\u002B1\u751F\u547D\u3002\u672C\u5C40\u6B64\u540E\uFF0C\u4F60\u4ECE\u624B\u724C\u90E8\u7F72\u7684\u673A\u68B0\u4E5F\u83B7\u5F97\u002B1\u751F\u547D\u3002\u6B64\u6548\u679C\u53EF\u53E0\u52A0\u3002",
+    "card.EOTA-DAWN-SOU-FIE-001.description": "\u6BCF\u56DE\u5408\u5165\u573A\u9636\u6BB5\u5F00\u59CB\u65F6\uFF0C\u82E5\u4E0A\u56DE\u5408\u5DF1\u65B9\u82F1\u96C4\u53D7\u5230\u8FC7\u6CBB\u7597\uFF0C\u5728\u672C\u8DEF\u5DF1\u65B9\u7A7A\u4F4D\u53EC\u55241\u4E2A\u6E38\u9B42\uFF081/1\uFF0C\u8FC5\u6377\uFF0C\u56DE\u5408\u7ED3\u675F\u65F6\u6B7B\u4EA1\uFF09\u3002",
+    "card.EOTA-DAWN-NEU-MIN-002.name": "\u7834\u76FE\u6597\u58EB",
+    "tag.dawn.mechanical": "\u673A\u68B0",
+    "tag.dawn.bloodCrystal": "\u8840\u6676",
+    "card.EOTA-DAWN-HUN-MIN-004.name": "\u5B88\u7F51\u737E",
+    "card.EOTA-DAWN-SOU-SPE-004.name": "\u6700\u540E\u7684\u949F\u58F0",
+    "card.EOTA-DAWN-SOU-MIN-005.description": "\u5165\u573A\u65F6\uFF0C\u82E5\u4E0A\u56DE\u5408\u672C\u8DEF\u6709\u53CB\u65B9\u968F\u4ECE\u6B7B\u4EA1\uFF0C\u62BD1\u5F20\u4EA1\u7075\u968F\u4ECE\u724C\u3002",
+    "card.EOTA-DAWN-SOU-FIE-001.name": "\u8FD8\u613F\u949F",
+    "card.EOTA-CORE-NEU-MIN-012.description": "\u5165\u573A\u65F6\uFF0C\u672C\u8DEF\u654C\u65B9\u4EE5\u592A\u7B49\u7EA7\u964D\u4F4E1\u7EA7\u3002",
+    "card.EOTA-DAWN-ART-SPE-001.name": "\u7EDF\u4E00\u5E95\u76D8",
+    "card.EOTA-CORE-SOU-FLD-007.description": "\u5165\u573A\u65F6\uFF0C\u4E3A\u5DF1\u65B9\u82F1\u96C4\u6062\u590D2\u70B9\u751F\u547D\u3002\u5DF1\u65B9\u82F1\u96C4\u53D7\u5230\u6CBB\u7597\u65F6\uFF0C\u5BF9\u672C\u8DEF\u654C\u65B9\u968F\u4ECE\u9020\u6210\u7B49\u540C\u4E8E\u5B9E\u9645\u6062\u590D\u91CF\u7684\u4F24\u5BB3\u3002"
+  },
+  "decks": [
+    {
+      "name": "\u8857\u5792\u63A5\u9632",
+      "profession": "Guardian",
+      "cards": [
+        {
+          "id": "EOTA-DAWN-GUA-MIN-001",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-DAWN-GUA-MIN-002",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-DAWN-GUA-MIN-003",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-GUA-MIN-004",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-GUA-MIN-008",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-GUA-SPL-009",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-GUA-SPE-101",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-GUA-MIN-006",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-DAWN-GUA-SPE-004",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-DAWN-GUA-MIN-005",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-DAWN-GUA-SPE-006",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-GUA-MIN-016",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-GUA-SPL-013",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-GUA-MIN-024",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-GUA-SPL-003",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-GUA-MIN-005",
+          "copies": 2
+        }
+      ]
+    },
+    {
+      "name": "\u5FAA\u8FF9\u8FFD\u730E",
+      "profession": "Hunter",
+      "cards": [
+        {
+          "id": "EOTA-DAWN-HUN-MIN-001",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-DAWN-HUN-MIN-004",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-DAWN-HUN-MIN-005",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-HUN-FIE-101",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-HUN-FLD-001",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-HUN-FLD-004",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-HUN-MIN-012",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-HUN-MIN-007",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-DAWN-HUN-SPE-002",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-DAWN-HUN-SPE-003",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-DAWN-HUN-SPE-006",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-HUN-MIN-020",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-HUN-SPL-008",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-HUN-MIN-021",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-HUN-SPL-012",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-HUN-MIN-102",
+          "copies": 2
+        }
+      ]
+    },
+    {
+      "name": "\u4F59\u70EC\u6E21\u53E3",
+      "profession": "Arcanist",
+      "cards": [
+        {
+          "id": "EOTA-DAWN-ARC-MIN-002",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-ARC-FLD-010",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-ARC-MIN-011",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-ARC-MIN-013",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-ARC-MIN-003",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-DAWN-ARC-MIN-006",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-ARC-SPL-008",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-ARC-MIN-021",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-DAWN-ARC-FIE-001",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-DAWN-ARC-SPE-003",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-DAWN-ARC-FIE-004",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-DAWN-ARC-SPE-005",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-ARC-MIN-006",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-ARC-SPL-015",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-ARC-FLD-009",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-ARC-SPL-006",
+          "copies": 2
+        }
+      ]
+    },
+    {
+      "name": "\u673A\u68B0\u6539\u88C5",
+      "profession": "Artisan",
+      "cards": [
+        {
+          "id": "EOTA-CORE-ART-MIN-001",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-ART-MIN-003",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-ART-MIN-005",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-ART-MIN-007",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-DAWN-ART-MIN-003",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-DAWN-ART-MIN-004",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-ART-SPL-010",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-ART-MIN-010",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-DAWN-ART-SPE-001",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-DAWN-ART-SPE-002",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-DAWN-ART-SPE-005",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-DAWN-ART-SPE-006",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-ART-SPL-002",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-ART-MIN-012",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-ART-MIN-019",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-ART-SPL-011",
+          "copies": 2
+        }
+      ]
+    },
+    {
+      "name": "\u8FD8\u613F\u9006\u7977",
+      "profession": "Soulweaver",
+      "cards": [
+        {
+          "id": "EOTA-DAWN-SOU-MIN-002",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-DAWN-SOU-MIN-003",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-DAWN-SOU-MIN-005",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-SOU-MIN-013",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-SOU-MIN-015",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-SOU-MIN-017",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-SOU-SPL-002",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-CORE-SOU-MIN-010",
+          "copies": 3
+        },
+        {
+          "id": "EOTA-DAWN-SOU-FIE-001",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-DAWN-SOU-SPE-004",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-SOU-FLD-007",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-SOU-MIN-018",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-SOU-SPL-014",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-SOU-MIN-001",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-SOU-MIN-023",
+          "copies": 2
+        },
+        {
+          "id": "EOTA-CORE-SOU-MIN-101",
+          "copies": 2
+        }
+      ]
+    }
+  ],
+  "professions": [],
+  "assets": {
+    "Art/EOTA-DAWN-GUA-MIN-003.png": "bd7ffb7c4cd10663a097ed661d6ede48b310c5cad6a0283c79da2c5f130a3177",
+    "Art/EOTA-DAWN-HUN-MIN-005.png": "fac0a88ce7b122de336f0989157f76254524b22376608c671596e5c03ec5cddb",
+    "Art/EOTA-DAWN-ARC-FIE-004.png": "1459fb277354d4db08771daf5d75361eb9a5dad9bb51aabff005a3b925575fe2",
+    "Art/EOTA-DAWN-GUA-SPE-004.png": "4cfe2853bdc6ca5ec61c0ff3f70f3d072f5b49055f686fb99ef1d6ba4a0d74c9",
+    "Art/EOTA-CORE-GUA-MIN-016.png": "c8f956259e76c3dc7bd099ac3d9e44c96ea3abeb173c06697f43f421d068c979",
+    "Art/EOTA-DAWN-GUA-MIN-001.png": "b593279a5499cdcc0510660fe08a4f8dca280c8d7dec58a62c5ae0575b01818a",
+    "Art/EOTA-DAWN-ARC-FIE-001.png": "e7a079160f4e68294c2d639618bd93965b4a36f1e3f4b0c0a3547432270fea08",
+    "Art/EOTA-DAWN-SOU-FIE-001.png": "0af32c2c2d756dd58ba8b0cea4c3b1a451ac4d6aee63ef9c5418819bfb702e8a",
+    "Art/EOTA-DAWN-GUA-MIN-002.png": "c297e2c990cb539c13d83a2c5db0802a39c060ede93d2330f4d33c6bc7c16ea5",
+    "Art/EOTA-DAWN-HUN-SPE-002.png": "0ce93b0b494b43373a51daf86ba80d55ca1a461ae2e909a59fcf7fddde7f628e",
+    "Art/EOTA-CORE-ARC-MIN-011.png": "089edbde2444fd068384217668a672f13eb3ede4ebb1575cb3ef510d9f2b5328",
+    "Art/EOTA-DAWN-ART-SPE-001.png": "69c335280f9c9500d84311e6f1eb120621c0e8a75c7c28e88ed662b0f21fe229",
+    "Art/EOTA-CORE-NEU-MIN-010.png": "7e625ed1bb078f8c8227ef768db7f997d8a55fbcfd932dfa835c6fe4fc658fe1",
+    "Art/EOTA-DAWN-HUN-MIN-004.png": "b0ca2aee3fe13c8560a00b464da93df19fbf939ff74c0564901b97afc85cd4fe",
+    "Art/EOTA-DAWN-ART-MIN-003.png": "f7b380e9607ec09a681935f238edf88e29997630dbd43ddb2c2f0d5d181f4818",
+    "Art/EOTA-DAWN-NEU-MIN-002.png": "c945eb1dacf62f4955efb4c25e252860ff6d88b100803e4cbbdb9aeb89c2ea73",
+    "Art/EOTA-DAWN-ARC-MIN-006.png": "f9215fa6cfbd45ac728dd5fd7e6aeec973ecebceb086525ffd03fe9986dfba5a",
+    "Art/EOTA-DAWN-ARC-MIN-002.png": "cc3e7bbb8b3e7f6d02386f604f6836c02a5c21b91b086f3d26029efee0ba8b76",
+    "Art/EOTA-DAWN-ART-SPE-005.png": "bd518d4e1c4022b8a93f8c346496cdaa821dd2f54c493ff6fa862efe45873f08",
+    "Art/EOTA-DAWN-HUN-SPE-003.png": "0ce93b0b494b43373a51daf86ba80d55ca1a461ae2e909a59fcf7fddde7f628e",
+    "Art/EOTA-CORE-SOU-SPL-014.png": "8154151b74f38aa6b8b2af2f3ffe9f58b6bb92920f046269c00cace1700ce533",
+    "Art/EOTA-DAWN-SOU-SPE-004.png": "d4ae1df74cecf8194d8e09a359f3bf83a83fb1f9954708345712dc14b3638ad1",
+    "Art/EOTA-CORE-NEU-MIN-012.png": "f968289b7f42a78e45f375a2857aded6e31abedd37136ed2b220da1268080160",
+    "Art/EOTA-DAWN-NEU-SPE-001.png": "25b621f0e0745b65d7d86fa9cce8efa7b8d44ebcc93ba6af2eec52e4da71e0e6",
+    "Art/EOTA-CORE-HUN-MIN-020.png": "d8a8dc5700b6c5064883f91fcce44de26576a3212a4de205b90300e5a7448548",
+    "Art/EOTA-CORE-SOU-MIN-018.png": "c7cdd993d1148346574d14508739aaf036faf74c9159b2d979f0885001d39df4",
+    "Art/EOTA-DAWN-ART-MIN-004.png": "becefd5faae70c1cc2a53ad40a66c61ae3708e893ce434ebcd82eb34f47ed03b",
+    "Art/EOTA-CORE-SOU-FLD-007.png": "0e1e3196e031466bb762702f0dad622d403ecd51832963504cb593bd34a377f9",
+    "Art/EOTA-DAWN-ART-SPE-006.png": "62a99fd71d96957335d02f2f325ecf3673433aa68615869d7ee01611b45df23a",
+    "Art/EOTA-CORE-HUN-SPL-008.png": "ba27e56559c3e6daac030ddd6171064052130d47e7dac9f39d969320fde909ad",
+    "Art/EOTA-TOKEN-ARC-MIN-001.png": "fd69bef841ff64095e0fb7e7067ff298556309ad4e74bc8a5bbe61c774ee358a",
+    "Art/EOTA-DAWN-ART-SPE-002.png": "62803b46e14ef11f1b9f23074c436e5194ac7402a0c114c4b4f8b3e56dc3db64",
+    "Art/EOTA-DAWN-ARC-SPE-003.png": "032d60f747208971d9145ed900897bfabe589246eb6a71e7d67246dbd39abd80",
+    "Art/EOTA-DAWN-HUN-SPE-006.png": "ec1e481bfb1a51158b844c2614bd342f7d174d48f51d52b9ea0e50e25247abc6",
+    "Art/EOTA-DAWN-ARC-SPE-005.png": "55589c1603429adfb1d7676f3e6df69c1f03de31e84b94867e4e63cd75e2caec",
+    "Art/EOTA-DAWN-GUA-SPE-006.png": "b6e589592d570dd7205c1e5dfd7c446be3c81ee7ddefb69ba82b4c9bedf038c7",
+    "Art/EOTA-DAWN-SOU-MIN-002.png": "0abd71df66b389afd00111ce92784dcb76189794badfe4b422a2b38be2e41cfc",
+    "Art/EOTA-CORE-ART-SPL-002.png": "e414b9dff1a49ca9894363c9db43dd9eab888b21129656d1cf97fa95927883c2",
+    "Art/EOTA-DAWN-SOU-MIN-005.png": "67f1b86c8c73997fcf2116921dd7b54f438c5db49cf60cf068527b1ef15972c9",
+    "Art/EOTA-DAWN-SOU-MIN-003.png": "df86bd54257f097d04f6f7e2dd1a3e3da7495b17a4112d8bc85bcf643d106923",
+    "Art/EOTA-CORE-ARC-FLD-010.png": "2e99e5b5d85b09466d818981b0a975eb8f0d1410debe7e414d965df5aa258551",
+    "Art/EOTA-CORE-GUA-SPL-013.png": "6fdf266417e97ca5e76561589442b5fadddc3926f0706cd090b1ac230ef398d4",
+    "Art/EOTA-DAWN-HUN-MIN-001.png": "2b0d20442613b82d2da5840340a138b61550251c09212479de464cf86a5af89a",
+    "Art/EOTA-CORE-ART-SPL-010.png": "30a9a475281f5cac1696cbb1f8c5f33ab1a5bf83b144dcc3a787a5dabfe4bb4f",
+    "Art/EOTA-DAWN-NEU-FIE-001.png": "204dd0ff4353745ce82a8854389e9c77e89be46dbb052c7e3a743b8559d5a367",
+    "Art/EOTA-DAWN-GUA-MIN-005.png": "e66c8817dcd612a977f5c39496e622f710278a90b249f7a4e0fe979f29664a0c"
+  }
+}
